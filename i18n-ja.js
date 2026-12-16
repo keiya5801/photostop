@@ -448,6 +448,6 @@ const mo = new MutationObserver(list => {
 mo.observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS });
 document.documentElement.lang = 'ja';
 if (document.body) walk(document.body);
-document.addEventListener('DOMContentLoaded', () => { walk(document.body); document.title = 'Vignette - 写真編集'; });
+document.addEventListener('DOMContentLoaded', () => { walk(document.body); document.title = 'PhotoStop - 写真編集'; });
 window.__ja = { tr, D, errs };
 })();

@@ -1,6 +1,6 @@
-# PhotoStop（Vignette）
+# PhotoStop
 
-ブラウザだけで動く写真編集ウェブアプリ（WebGL2・単一 HTML）。
+ブラウザだけで動く写真編集ウェブアプリ（WebGL2・PWA・スマホ/タブレット対応）。
 
 - 公開 URL: https://keiya5801.github.io/photostop/
 - 起動方法（ローカル）: このフォルダで `npx http-server -p 8765 -c-1` を実行し、http://localhost:8765 を開く

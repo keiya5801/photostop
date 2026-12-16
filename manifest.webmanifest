@@ -1,0 +1,19 @@
+{
+  "name": "PhotoStop - 写真編集",
+  "short_name": "PhotoStop",
+  "description": "美顔・SNSサイズ一括書き出し・コラージュ対応の写真編集ウェブアプリ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0c0c0c",
+  "theme_color": "#0c0c0c",
+  "icons": [
+    {
+      "src": "icon-bat.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

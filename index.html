@@ -1,5 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Vignette - 写真編集</title>
+<!doctype html><html lang="ja"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0c0c0c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PhotoStop"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" type="image/svg+xml" href="icon-bat.svg"><link rel="apple-touch-icon" href="icon-bat.svg"><link rel="manifest" href="manifest.webmanifest"><title>PhotoStop - 写真編集</title><style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px);overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#0c0c0c;color:#ececec;overscroll-behavior:none;height:100dvh}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="artifact-thumbnail" href="thumb.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&family=Caveat:wght@500&family=Courier+Prime&family=Archivo:wght@800&display=swap">
@@ -176,8 +175,8 @@ svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.3;stro
 }
 /* ---------- top bar ---------- */
 #top{flex:none;height:44px;display:flex;align-items:center;gap:6px;padding:0 var(--gutr) 0 var(--gut);background:var(--bg1);border-bottom:1px solid #000;position:relative;z-index:5}
-.brand{font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--t1);margin-right:10px;display:flex;align-items:center;gap:8px}
-.brand i{width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#bdbdbd 55%,#6a6a6a);box-shadow:0 0 10px rgba(255,255,255,.35);display:block}
+.brand{font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--t1);margin-right:10px;display:flex;align-items:center;gap:7px}
+.brand .bat-ico{width:22px;height:22px;flex:none;display:block;filter:drop-shadow(0 1px 6px rgba(180,155,255,.28))}
 .btn{height:28px;padding:0 10px;border-radius:var(--r);display:inline-flex;align-items:center;gap:7px;color:var(--t2);white-space:nowrap;font-weight:500}
 .btn:hover{background:var(--bg3);color:var(--t1)}
 .btn:active{background:var(--bg4)}
@@ -996,6 +995,39 @@ kbd{font:500 10.5px var(--m);background:var(--bg3);border:1px solid var(--ln2);b
   #invite .ilab{margin:14px 0 6px}
   #invite .itile canvas{aspect-ratio:3/2}
 }
+/* Touch & Tablet / Mobile App Experience */
+@media (pointer:coarse){
+  button,input,select,summary{-webkit-tap-highlight-color:transparent}
+  .btn:active,.ib:active,.chip:active,.stool:active,.cchip:active,.col-f:active,.rfm-f:active{transform:scale(.96);transition:transform .08s}
+  .btn{min-height:38px}
+  .chip{min-height:36px;padding:0 14px}
+  .seg button{min-height:34px}
+  .sl{height:40px}.sl .tr{height:40px}.sl .tr::before,.sl .fl{top:19px}.sl .th{top:9px;height:22px;width:6px;margin-left:-3px;border-radius:3px}
+  .tab{min-height:40px}
+}
+@media (min-width:821px) and (max-width:1180px){
+  #left{width:206px}
+  #right{width:258px}
+  #top{gap:4px;padding:0 8px}
+  .brand span{font-size:11.5px;letter-spacing:.08em}
+}
+@media (max-width:820px), (pointer:coarse) and (max-height:500px){
+  #app{height:100dvh}
+  .dlg{padding:0;align-items:flex-end}
+  .dlg .box,.dlg .box.wide,.dlg .box.wide2,.dlg .box.wide3,.dlg .box.expbox{width:100%;max-width:100%;max-height:92dvh;border-radius:18px 18px 0 0;border-left:0;border-right:0;border-bottom:0;padding-bottom:env(safe-area-inset-bottom,0px)}
+  .dlg .hd{padding:14px 16px}
+  .dlg .bd{padding:12px 16px}
+  .dlg .ft{padding:10px 16px max(12px,env(safe-area-inset-bottom,0px))}
+  .rfm-fmts{display:flex;overflow-x:auto;scrollbar-width:none;gap:8px;padding-bottom:4px;flex-wrap:nowrap}
+  .rfm-fmts::-webkit-scrollbar{display:none}
+  .rfm-f{flex:0 0 auto;min-width:144px}
+  .rfm-grid{grid-template-columns:1fr}
+  .col-fmts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .col-fmts::-webkit-scrollbar{display:none}
+  .col-f{flex:0 0 auto}
+  #simple{padding-bottom:env(safe-area-inset-bottom,0px)}
+  #simple .stools{padding-bottom:max(4px,env(safe-area-inset-bottom,0px))}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1098,7 +1130,7 @@ kbd{font:500 10.5px var(--m);background:var(--bg3);border:1px solid var(--ln2);b
 
 <div id="app" data-tool="view">
   <header id="top">
-    <div class="brand"><i></i><span data-notr>Vignette</span></div>
+    <div class="brand"><svg class="bat-ico" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="b-wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f7f4ff"/><stop offset="55%" stop-color="#cfc6eb"/><stop offset="100%" stop-color="#9687c2"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="#171422" stroke="rgba(255,255,255,.14)" stroke-width="2"/><path fill="url(#b-wg)" d="M32 42c-1.5-3-4-5-7-5.6-2.8-.6-5.2.6-7 2.4-.6-3.3-2.7-5.8-6-6.7-2.4-.6-5 .3-6.8 2 .3-4.8 2.1-9 5.4-12.3 3.3-3.3 7.8-5.1 13-5.1 1.5 0 3 .3 4.2.9l1.8-4.8c.3-.8 1.4-.8 1.7 0l.7 2.1.7-2.1c.3-.8 1.4-.8 1.7 0l1.8 4.8c1.2-.6 2.7-.9 4.2-.9 5.2 0 9.7 1.8 13 5.1 3.3 3.3 5.1 7.5 5.4 12.3-1.8-1.7-4.4-2.6-6.8-2-3.3.9-5.4 3.4-6 6.7-1.8-1.8-4.2-3-7-2.4-3 .6-5.5 2.6-7 5.6z"/></svg><span data-notr>PhotoStop</span></div>
     <button class="ib" id="b-lib" data-tip="Library  G" aria-label="Library"><svg class="i"><use href="#i-grid"/></svg></button>
     <button class="btn pri pro-only only-d" id="b-open"><svg class="i"><use href="#i-open"/></svg>Open photo</button>
     <input type="file" id="file" accept="image/*,.cr2,.cr3,.crw,.nef,.nrw,.arw,.srf,.sr2,.dng,.raf,.orf,.rw2,.rwl,.pef,.srw,.x3f,.3fr,.fff,.iiq,.mos,.erf,.kdc,.dcr,.mrw,.mef,.gpr" multiple hidden>
@@ -3090,7 +3122,7 @@ function exifLine(x) { // "Camera · lens · 1/250 s · f/2.8 · ISO 400 · 35 m
 // ============================================================================
 // App core: state, photos, render scheduling, history, thumbnails, scopes.
 // ============================================================================
-const APP_NAME = 'Vignette';                     // the one place the name lives (build.sh puts it in <title> too)
+const APP_NAME = 'PhotoStop';                     // the one place the name lives (build.sh puts it in <title> too)
 const APP_SLUG = APP_NAME.toLowerCase();           // file names people see (exports, zips)
 // where this browser keeps settings and the library: still under the round 5-13 name, so renaming the app never
 // moves anyone's photos, linked folders or saved looks (nobody sees these keys)
@@ -7248,16 +7280,48 @@ async function openReframe(list) {
 function panZoom(cv, slots, redraw, onSwap, onPick) {
   const at = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * cv.width, (e.clientY - r.top) / r.height * cv.height]; };
   const hit = p => slots().findIndex(q => p[0] >= q.r[0] && p[0] <= q.r[0] + q.r[2] && p[1] >= q.r[1] && p[1] <= q.r[1] + q.r[3]);
-  let d = null; cv.style.touchAction = 'none'; cv.style.cursor = 'grab';
-  cv.addEventListener('pointerdown', e => { const p = at(e), i = hit(p); if (i < 0) return; const q = slots()[i]; d = { i, p, cx: q.s.cx, cy: q.s.cy, over: i, moved: false }; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; onPick && onPick(i); });
+  let d = null, pinch = null, lastTap = 0, lastTapI = -1;
+  const pts = new Map();
+  cv.style.touchAction = 'none'; cv.style.cursor = 'grab';
+  cv.addEventListener('pointerdown', e => {
+    const p = at(e); pts.set(e.pointerId, p); cv.setPointerCapture(e.pointerId);
+    if (pts.size === 2) {
+      d = null;
+      const [a, b] = [...pts.values()], mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], i = hit(mid);
+      if (i >= 0) { const q = slots()[i]; pinch = { i, dist: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, z0: q.s.z || 1, mid, cx: q.s.cx, cy: q.s.cy }; onPick && onPick(i); }
+      return;
+    }
+    const i = hit(p); if (i < 0) return; const q = slots()[i];
+    const now = performance.now();
+    if (now - lastTap < 300 && lastTapI === i) {
+      q.s.z = (q.s.z || 1) > 1.05 ? 1 : 1.8; clampCenter(q.s, q.src.width / q.src.height, q.r[2] / q.r[3]);
+      lastTap = 0; onPick && onPick(i); redraw(-1); return;
+    }
+    lastTap = now; lastTapI = i;
+    d = { i, p, cx: q.s.cx, cy: q.s.cy, over: i, moved: false }; cv.style.cursor = 'grabbing'; onPick && onPick(i);
+  });
   cv.addEventListener('pointermove', e => {
+    if (pts.has(e.pointerId)) pts.set(e.pointerId, at(e));
+    if (pinch && pts.size === 2) {
+      const [a, b] = [...pts.values()], dist = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      const q = slots()[pinch.i]; if (!q) return;
+      q.s.z = clamp(pinch.z0 * dist / pinch.dist, 1, 4);
+      const sa = q.src.width / q.src.height, c = cropWin(sa, q.r[2] / q.r[3], q.s.z, 0.5, 0.5);
+      q.s.cx = pinch.cx - (mid[0] - pinch.mid[0]) / q.r[2] * c[2];
+      q.s.cy = pinch.cy - (mid[1] - pinch.mid[1]) / q.r[3] * c[3];
+      clampCenter(q.s, sa, q.r[2] / q.r[3]); redraw(-1); return;
+    }
     if (!d) return; const p = at(e), q = slots()[d.i]; if (!q) return; const dx = p[0] - d.p[0], dy = p[1] - d.p[1]; if (Math.hypot(dx, dy) > 3) d.moved = true;
     const o = onSwap ? hit(p) : d.i; d.over = o;
     if (o === d.i || o < 0) { const sa = q.src.width / q.src.height, c = cropWin(sa, q.r[2] / q.r[3], q.s.z, 0.5, 0.5); q.s.cx = d.cx - dx / q.r[2] * c[2]; q.s.cy = d.cy - dy / q.r[3] * c[3]; clampCenter(q.s, sa, q.r[2] / q.r[3]); }
     else { q.s.cx = d.cx; q.s.cy = d.cy; }
     redraw(d.over !== d.i ? d.over : -1);
   });
-  const end = () => { if (!d) return; const o = d.over, i = d.i; d = null; cv.style.cursor = 'grab'; if (onSwap && o >= 0 && o !== i) onSwap(i, o); else redraw(-1); };
+  const end = e => {
+    pts.delete(e.pointerId);
+    if (pts.size < 2) pinch = null;
+    if (!d) return; const o = d.over, i = d.i; d = null; cv.style.cursor = 'grab'; if (onSwap && o >= 0 && o !== i) onSwap(i, o); else redraw(-1);
+  };
   cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
   cv.addEventListener('wheel', e => { const i = hit(at(e)); if (i < 0) return; e.preventDefault(); const q = slots()[i]; q.s.z = clamp((q.s.z || 1) * Math.exp(-e.deltaY * 0.0015), 1, 4); clampCenter(q.s, q.src.width / q.src.height, q.r[2] / q.r[3]); onPick && onPick(i); redraw(-1); }, { passive: false });
 }
