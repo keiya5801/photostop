@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0c0c0c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PhotoStop"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" type="image/svg+xml" href="icon-bat.svg"><link rel="apple-touch-icon" href="icon-bat.svg"><link rel="manifest" href="manifest.webmanifest"><title>PhotoStop - 写真編集</title><style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px);overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#0c0c0c;color:#ececec;overscroll-behavior:none;height:100dvh}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="ja"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0c0c0c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="PhotoStop"><meta name="mobile-web-app-capable" content="yes"><link rel="icon" type="image/svg+xml" href="icon-bat.svg"><link rel="apple-touch-icon" href="icon-bat.svg"><link rel="manifest" href="manifest.webmanifest"><title>PhotoStop - 写真編集</title><style>:root{color-scheme:dark;box-sizing:border-box}html{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#0c0c0c;color:#ececec;overscroll-behavior:none;height:100dvh}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="artifact-thumbnail" href="thumb.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&family=Caveat:wght@500&family=Courier+Prime&family=Archivo:wght@800&display=swap">
@@ -1054,6 +1054,49 @@ kbd{font:500 10.5px var(--m);background:var(--bg3);border:1px solid var(--ln2);b
   .col-f{flex:0 0 auto}
   #simple{padding-bottom:env(safe-area-inset-bottom,0px)}
   #simple .stools{padding-bottom:max(4px,env(safe-area-inset-bottom,0px))}
+}
+/* ================= Phone shell =================
+   A phone is not a small desktop: the app owns the whole screen like a native app.
+   - the page itself never scrolls (html/body fixed), so the top bar can never slide away
+   - the app starts below the status bar / notch (--sat) and the tab bar grows by the home-indicator area (--sab)
+   --sat / --sab are variables so the layout can be checked in a desktop browser by overriding them. */
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+#mode-seg button{white-space:nowrap}
+@media (max-width:820px), (pointer:coarse){
+  html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden}
+  #app{position:fixed;left:0;right:0;top:var(--sat);bottom:0;height:auto!important}
+  /* the strip behind the status bar takes the app's own background (works for every theme) */
+  #app::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:var(--sat);background:var(--bg0);pointer-events:none}
+}
+@media (max-width:820px), (pointer:coarse) and (max-height:500px){
+  /* top bar: a solid bar in the layout (no longer floating over the photo), big touch targets */
+  #app[data-mode="simple"] #top{position:relative;top:auto;left:auto;right:auto;height:52px;padding:0 max(6px,env(safe-area-inset-right,0px)) 0 max(8px,env(safe-area-inset-left,0px));gap:2px;background:var(--bg0);border-bottom:1px solid var(--ln)}
+  #app[data-mode="simple"][data-theme="light"] #top{background:var(--bg0)}
+  #app[data-mode="simple"] #top .brand{flex:0 0 auto;height:44px;margin:0 2px 0 0}
+  #app[data-mode="simple"] #top .brand span{display:none}
+  #app[data-mode="simple"] #top .brand .bat-ico{width:26px;height:26px}
+  #app[data-mode="simple"] #top .grp{border-left:0;padding:0;height:44px}
+  #app[data-mode="simple"] #top .ib,#app[data-mode="simple"] #top #b-export{width:44px;height:44px;border-radius:12px}
+  #app[data-mode="simple"] #top .ib svg.i,#app[data-mode="simple"] #top #b-export svg.i{width:22px;height:22px}
+  #app #top #b-mode{height:34px;min-width:56px;padding:0 12px;border-radius:17px;font-size:13px;margin:0 2px;white-space:nowrap;flex:none}
+  #app[data-mode="simple"] #main{height:auto;flex:1;min-height:0}
+  /* overlays inside the photo no longer need to dodge a floating bar */
+  #app[data-mode="simple"] #cap{top:10px}
+  #app[data-mode="simple"] #lookname{top:14px}
+  #app[data-mode="simple"] #lab-a,#app[data-mode="simple"] #lab-b{top:10px}
+  #lib{top:52px}
+  #toast{top:64px}
+
+  /* bottom tab bar: the bar's height includes the home-indicator area, the buttons sit in the visible 60px */
+  #app[data-mode="simple"] #simple{padding-bottom:0}
+  #simple .stools{height:calc(60px + var(--sab));padding:0 max(2px,env(safe-area-inset-right,0px)) var(--sab) max(2px,env(safe-area-inset-left,0px));border-top:1px solid var(--ln);align-items:stretch;background:var(--bg1)}
+  .stool{justify-content:flex-start;padding-top:7px;gap:3px;min-width:0;font-size:11px;letter-spacing:0;white-space:nowrap}
+  .stool span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  .stool svg.i{width:24px;height:24px;padding:4px 12px;box-sizing:content-box;border-radius:16px;position:relative;z-index:1;transition:background .15s}
+  .stool::before{display:none}
+  #app #stools .stool.on svg.i{background:var(--bg4)}
+  #app #stools .stool.on span{font-weight:600}
+  .stool.mod::after{top:8px;right:calc(50% - 22px);width:5px;height:5px;z-index:2}
 }
 </style>
 
