@@ -623,6 +623,9 @@ kbd{font:500 10.5px var(--m);background:var(--bg3);border:1px solid var(--ln2);b
 .sref svg.i{width:16px;height:16px}
 .ibar{display:flex;align-items:center;gap:12px;height:40px;padding:0 var(--gutr) 0 var(--gut);transition:opacity .2s}
 .ibar.off{opacity:0;pointer-events:none}
+.bmrow{display:flex;align-items:center;justify-content:center;gap:10px;padding:4px var(--gutr) 0 var(--gut)}.bmrow .btn.pri{height:30px}
+.bstrip{margin:0 0 2px}.bstrip .ibar .chip{flex:none;height:28px;padding:0 10px;font-size:11.5px}
+.sec .bstrip .lstrip{margin:0 -4px}.sec .bstrip .ibar{padding:0}
 .ibar span{font-size:12px;color:var(--t2);flex:none}
 .ibar b{font-size:12px;color:var(--t1);width:38px;text-align:right;flex:none;font-weight:500}
 .itr{flex:1;height:44px;position:relative;touch-action:none;cursor:pointer}
@@ -4442,10 +4445,30 @@ function sourceOfDecoded(dec, lim) {
   return null;
 }
 // one door for every original the app decodes: RAW through the developer above, everything else through the browser
+const IS_MAC = /Mac/i.test(navigator.platform || navigator.userAgent || '') && (navigator.maxTouchPoints || 0) < 2;
 async function decodeOriginal(file, long, o) {
   if (await isRawFile(file)) return decodeRaw(file, long, o);
-  let bmp; try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (e) { bmp = await createImageBitmap(file); }
+  let bmp; try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch (e) { try { bmp = await createImageBitmap(file); } catch (e2) { bmp = await decodeFallback(file, e2); } }
   return { bmp, exif: null, preview: false };
+}
+// HEIC/HEIF (iPhone photos from Finder) and anything createImageBitmap refuses: try the browser's <img> decoder
+// (Safari reads HEIC), then, for HEIC in Chrome/Edge, convert it to JPEG on this device with libheif (loaded once from a CDN).
+const isHeic = f => /\.(heic|heif)$/i.test(f.name || '') || /heic|heif/i.test(f.type || '');
+async function imgDecode(blob) {
+  const u = URL.createObjectURL(blob);
+  try { const im = new Image(); im.decoding = 'async'; im.src = u; await im.decode(); return await createImageBitmap(im); } finally { URL.revokeObjectURL(u); }
+}
+let heicLib = null;
+function loadHeicLib() {
+  if (window.heic2any) return Promise.resolve(window.heic2any);
+  return heicLib || (heicLib = new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js'; sc.onload = () => window.heic2any ? res(window.heic2any) : rej(new Error('heic2any')); sc.onerror = () => { heicLib = null; rej(new Error('HEIC decoder could not be loaded')); }; document.head.appendChild(sc); }));
+}
+async function decodeFallback(file, err) {
+  try { return await imgDecode(file); } catch (e) { if (!isHeic(file)) throw err; }
+  busy(true, 'HEIC 写真を変換しています…', 0.4);
+  const conv = await loadHeicLib();
+  let out = await conv({ blob: file, toType: 'image/jpeg', quality: 0.95 }); if (Array.isArray(out)) out = out[0];
+  try { return await createImageBitmap(out); } catch (e) { return await imgDecode(out); }
 }
 // ============================================================================
 // Panels and components
@@ -4615,11 +4638,142 @@ function autoBeautyBtn() {
   const b = el('button', 'btn pri'); b.type = 'button'; b.append(icon('sparkle'), el('span', null, 'おまかせ美顔')); b.title = '顔を検出して、肌と輪郭を自然に整えます'; b.style.cssText = 'white-space:nowrap;flex-shrink:0'; b.onclick = () => autoBeauty();
   return b;
 }
+// ---- beauty styles: the same swipe-or-tap strip as Looks, blending live on the photo ------------------------------
+const BSTYLES = [
+  { id: 'none', name: 'なし', sub: '補正なし', v: {} },
+  { id: 'natural', name: 'ナチュラル', sub: '自然に整える（おすすめ）', v: { skinSmooth: 28, skinTone: 8, skinEven: 14, faceSlim: 12, faceSize: -4, eyeSize: 5 } },
+  { id: 'clear', name: '透明感', sub: '明るく透き通る肌', v: { skinSmooth: 36, skinTone: 22, skinEven: 26, faceSlim: 10, faceSize: -4, eyeSize: 5 } },
+  { id: 'smooth', name: '美肌', sub: '肌だけをなめらかに', v: { skinSmooth: 55, skinTone: 10, skinEven: 30 } },
+  { id: 'small', name: '小顔', sub: 'フェイスラインをすっきり', v: { skinSmooth: 24, skinTone: 8, skinEven: 12, faceSlim: 34, faceSize: -14, headSize: -4, eyeSize: 6 } },
+  { id: 'eyes', name: 'ぱっちり目', sub: '目元を大きく', v: { skinSmooth: 24, skinTone: 8, skinEven: 12, faceSlim: 10, faceSize: -4, eyeSize: 22 } },
+  { id: 'glam', name: 'しっかり盛れ', sub: '全部をしっかり', v: { skinSmooth: 50, skinTone: 20, skinEven: 28, faceSlim: 36, faceSize: -14, headSize: -6, chin: 4, eyeSize: 20 } },
+  { id: 'suppin', name: 'すっぴん風', sub: 'ほんのり', v: { skinSmooth: 15, skinTone: 4, skinEven: 8, faceSlim: 6, faceSize: -2, eyeSize: 3 } }
+];
+const BAMT0 = 100;
+const bstyleVals = (st, amt) => { const o = {}; BEAUTY_KEYS.forEach(k => { o[k] = Math.round((st.v[k] || 0) * amt / 100); }); return o; };
+// which style the photo's current values are (exactly) at; -1 when the sliders were moved by hand
+function bstyleNow() {
+  const I = S.cur, b = I && I.bstyle;
+  if (b) { const st = BSTYLES.find(x => x.id === b.id); if (st) { const v = bstyleVals(st, b.amt); if (BEAUTY_KEYS.every(k => P[k] === v[k])) return { i: BSTYLES.indexOf(st), amt: b.amt }; } }
+  if (BEAUTY_KEYS.every(k => !P[k])) return { i: 0, amt: BAMT0 };
+  for (let i = 1; i < BSTYLES.length; i++) { const v = bstyleVals(BSTYLES[i], 100); if (BEAUTY_KEYS.every(k => P[k] === v[k])) return { i, amt: 100 }; }
+  return { i: -1, amt: BAMT0 };
+}
+const BSTRIPS = [];
+function beautyStrip() {
+  const wrap = el('div', 'bstrip'), strip = el('div', 'lstrip'), track = el('div', 'ltrack'), mark = el('div', 'lmark');
+  track.appendChild(mark); strip.append(track); strip.setAttribute('aria-label', '美顔スタイル: スワイプまたはクリック');
+  const B = { pos: 1, CW: 72, cells: [], strip, track, mark, anim: 0, off: 0, amt: BAMT0, live: false, key: '' };
+  BSTYLES.forEach((st, i) => { const c = el('div', 'lcell'), cv = el('canvas'); cv.width = 112; cv.height = 112; c.style.left = (i * B.CW) + 'px'; c.append(cv, el('span', null, st.name)); c.title = st.sub; track.appendChild(c); B.cells.push({ el: c, cv }); });
+  B.totalW = BSTYLES.length * B.CW + 12;
+  const off = p => { const W = strip.clientWidth || 300, g = 12; return clamp(W / 2 - B.CW / 2 - p * B.CW, Math.min(g, W - g - B.totalW), g); };
+  const layout = () => {
+    B.off = off(B.pos); track.style.transform = 'translate3d(' + B.off.toFixed(1) + 'px,0,0)';
+    mark.style.transform = 'translate3d(' + (B.pos * B.CW + (B.CW - 62) / 2).toFixed(1) + 'px,0,0)';
+    const near = clamp(Math.round(B.pos), 0, BSTYLES.length - 1); B.cells.forEach((c, i) => c.el.classList.toggle('cur', i === near));
+    mark.style.opacity = B.custom && !B.live ? '0.35' : '1';
+  };
+  // live: values between two neighbouring styles, resting on each style near its cell (like the Looks strip)
+  const applyPos = p => {
+    const n = BSTYLES.length, pc = clamp(p, 0, n - 1), f = Math.floor(pc), fr = pc - f, a = BSTYLES[f], b = BSTYLES[Math.min(n - 1, f + 1)];
+    const t = fr < 0.18 ? 0 : fr > 0.82 ? 1 : (fr - 0.18) / 0.64, te = t * t * (3 - 2 * t);
+    const va = bstyleVals(a, B.amt), vb = bstyleVals(b, B.amt);
+    BEAUTY_KEYS.forEach(k => { P[k] = Math.round(va[k] + (vb[k] - va[k]) * te); });
+    invalidate(0);
+    const cell = Math.round(pc); if (cell !== B.lastCell) { B.lastCell = cell; sfx('tick', 1); const st = BSTYLES[cell]; lookName(st.name, st.sub); }
+  };
+  const setPos = p => { B.pos = clamp(p, -0.35, BSTYLES.length - 0.65); layout(); applyPos(B.pos); };
+  const land = i => {
+    const st = BSTYLES[i]; B.live = false; B.custom = false;
+    if (S.cur) S.cur.bstyle = { id: st.id, amt: B.amt };
+    Object.assign(P, bstyleVals(st, B.amt)); invalidate(0); syncAll(); commit('美顔: ' + st.name);
+    setTimeout(() => lookName(null), 700);
+    if (i > 0 && S.cur && !S.cur.faces) ensureFaces(S.cur).then(() => { invalidate(0); syncAll(); }).catch(() => {});
+  };
+  const stopGlide = () => { if (B.anim) { cancelAnimationFrame(B.anim); B.anim = 0; } };
+  const glideTo = (i, v0) => {
+    stopGlide(); B.live = true; let x = B.pos, v = v0 || 0, last = performance.now(); const K = 246, C = 26.7;
+    if (reduceMotion) { setPos(i); land(i); return; }
+    const step = ts => { let dt = Math.min(0.034, Math.max(0, (ts - last) / 1000)); last = ts;
+      while (dt > 0) { const h = Math.min(dt, 0.008); const a = -K * (x - i) - C * v; v += a * h; x += v * h; dt -= h; }
+      setPos(x);
+      if (Math.abs(x - i) > 0.003 || Math.abs(v) > 0.03) B.anim = requestAnimationFrame(step); else { B.anim = 0; setPos(i); sfx('snap', 0.8); land(i); } };
+    B.anim = requestAnimationFrame(step);
+  };
+  const begin = () => { stopGlide(); endIntro(); hideInvite(true); B.live = true; B.lastCell = Math.round(B.pos); if (S.cur && !S.cur.faces) ensureFaces(S.cur).then(() => invalidate(0)).catch(() => {}); };
+  const cellAt = x => { const r = strip.getBoundingClientRect(), i = Math.floor((x - r.left - B.off) / B.CW); return i >= 0 && i < BSTYLES.length ? i : -1; };
+  let drag = null;
+  strip.addEventListener('pointerdown', e => {
+    if (e.button > 0 || !S.cur) return; e.preventDefault(); strip.setPointerCapture(e.pointerId); begin();
+    drag = { x: e.clientX, x0: e.clientX, t: e.timeStamp || performance.now(), v: 0, moved: false }; strip.classList.add('drag');
+  });
+  strip.addEventListener('pointermove', e => {
+    if (!drag) return; const now = e.timeStamp || performance.now(), dx = e.clientX - drag.x, dt = clamp(now - drag.t, 1, 48);
+    drag.v = drag.v * 0.55 + (-dx / B.CW / dt) * 0.45; drag.x = e.clientX; drag.t = now; if (Math.abs(e.clientX - drag.x0) > 4) drag.moved = true;
+    if (drag.moved) setPos(B.pos - dx / B.CW);
+  });
+  const up = e => {
+    if (!drag) return; const d = drag; drag = null; strip.classList.remove('drag');
+    // a single click (or tap) on a style applies it at once
+    if (!d.moved) { const i = cellAt(e.clientX); if (i >= 0) glideTo(i); else { B.live = false; sync(); } return; }
+    if ((e.timeStamp || performance.now()) - d.t > 140) d.v = 0;
+    glideTo(clamp(Math.round(B.pos + (reduceMotion ? 0 : d.v * 200)), 0, BSTYLES.length - 1), d.v * 1000);
+  };
+  strip.addEventListener('pointerup', up); strip.addEventListener('pointercancel', up);
+  strip.addEventListener('wheel', e => { if (!S.cur) return; e.preventDefault(); if (!B.live) begin(); stopGlide(); B.live = true; setPos(B.pos + (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) / B.CW * 0.6); clearTimeout(B.wt); B.wt = setTimeout(() => glideTo(Math.round(clamp(B.pos, 0, BSTYLES.length - 1))), 160); }, { passive: false });
+  strip.tabIndex = 0; strip.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d || !S.cur) return; e.preventDefault(); e.stopPropagation(); begin(); glideTo(clamp(Math.round(B.pos) + d, 0, BSTYLES.length - 1)); });
+  // strength: drag or click anywhere on the bar (no double-click needed); the button resets to 100%
+  const ib = el('div', 'ibar'), lb = el('span', null, '強さ'), tr = el('div', 'itr'), fill = el('i', 'ifill'), th = el('i', 'ithumb'), vv = el('b', 'num'), rs = el('button', 'chip', '100%');
+  rs.type = 'button'; rs.title = '強さを 100% に戻す'; tr.append(fill, th); ib.append(lb, tr, vv, rs); tr.setAttribute('role', 'slider'); tr.setAttribute('aria-label', '美顔の強さ'); tr.tabIndex = 0;
+  const syncBar = () => { fill.style.width = B.amt + '%'; th.style.left = B.amt + '%'; vv.textContent = Math.round(B.amt) + '%'; ib.classList.toggle('off', B.custom || Math.round(B.pos) === 0); };
+  const setAmt = (a, done) => { B.amt = clamp(Math.round(a), 0, 100); syncBar(); const i = clamp(Math.round(B.pos), 0, BSTYLES.length - 1); Object.assign(P, bstyleVals(BSTYLES[i], B.amt)); if (S.cur) S.cur.bstyle = { id: BSTYLES[i].id, amt: B.amt }; invalidate(0); if (done) { syncAll(); commit('美顔の強さ ' + B.amt + '%', 'k:bamt'); } };
+  let bd = null; const fromX = x => { const r = tr.getBoundingClientRect(); return clamp((x - r.left) / r.width, 0, 1) * 100; };
+  tr.addEventListener('pointerdown', e => { if (e.button > 0 || ib.classList.contains('off')) return; e.preventDefault(); tr.setPointerCapture(e.pointerId); bd = true; S.dragging = true; setAmt(fromX(e.clientX)); });
+  tr.addEventListener('pointermove', e => { if (bd) setAmt(fromX(e.clientX)); });
+  const bup = () => { if (!bd) return; bd = null; S.dragging = false; setAmt(B.amt, true); };
+  tr.addEventListener('pointerup', bup); tr.addEventListener('pointercancel', bup);
+  tr.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' || e.key === 'ArrowUp' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowDown' ? -1 : 0; if (!d) return; e.preventDefault(); e.stopPropagation(); setAmt(B.amt + d * (e.shiftKey ? 10 : 2), true); });
+  rs.onclick = () => setAmt(100, true);
+  // follow the photo: undo, the sliders, another photo
+  const sync = () => {
+    if (B.live || B.anim) return; const now = bstyleNow();
+    B.custom = now.i < 0; if (!B.custom) { B.amt = now.amt; if (Math.abs(B.pos - now.i) > 1e-3) B.pos = now.i; }
+    layout(); syncBar(); thumbs();
+  };
+  // thumbnails: the face of this photo rendered with each style (only when the strip is on screen)
+  const thumbs = () => {
+    const I = S.cur; if (!I || !GL || !strip.offsetParent) return;
+    const key = I.id + ':' + (I.faces ? I.faces.length : 'x') + ':' + I.hi;
+    if (key === B.key || B.tbusy) return; B.key = key; B.tbusy = true;
+    setTimeout(async () => {
+      try {
+        for (let i = 0; i < BSTYLES.length; i++) {
+          if (S.cur !== I) break;
+          const p = cloneP(P); Object.assign(p, bstyleVals(BSTYLES[i], 100)); p.geo = JSON.parse(JSON.stringify(DEF.geo)); if ('frame' in DEF) p.frame = JSON.parse(JSON.stringify(DEF.frame));
+          const cv = await libCanvas(I, p, 720); if (!cv) break;
+          let bx = [0.5 - 0.5 * Math.min(1, cv.height / cv.width), 0.5 - 0.5 * Math.min(1, cv.width / cv.height)], bs = Math.min(cv.width, cv.height);
+          const F = I.faces && I.faces.slice().sort((a, b) => faceGeo(b, 1).W - faceGeo(a, 1).W)[0];
+          let sx = (cv.width - bs) / 2, sy = (cv.height - bs) / 2;
+          if (F) { let x0 = 1, y0 = 1, x1 = 0, y1 = 0; for (let j = 0; j < F.pts.length; j += 2) { x0 = Math.min(x0, F.pts[j]); x1 = Math.max(x1, F.pts[j]); y0 = Math.min(y0, F.pts[j + 1]); y1 = Math.max(y1, F.pts[j + 1]); }
+            const cx = (x0 + x1) / 2 * cv.width, cy = (y0 + y1) / 2 * cv.height; bs = Math.min(Math.max((x1 - x0) * cv.width, (y1 - y0) * cv.height) * 1.35, cv.width, cv.height); sx = clamp(cx - bs / 2, 0, cv.width - bs); sy = clamp(cy - bs / 2, 0, cv.height - bs); }
+          const t = B.cells[i].cv, x = t.getContext('2d'); x.imageSmoothingQuality = 'high'; x.clearRect(0, 0, 112, 112); x.drawImage(cv, sx, sy, bs, bs, 0, 0, 112, 112);
+          await new Promise(r => setTimeout(r, 0));
+        }
+      } catch (e) { B.key = ''; }
+      B.tbusy = false; if (S.cur !== I) thumbs();
+    }, 60);
+  };
+  syncers.push(sync); BSTRIPS.push(B);
+  new ResizeObserver(() => { layout(); thumbs(); }).observe(strip);
+  wrap.append(strip, ib); requestAnimationFrame(sync);
+  return wrap;
+}
 function buildBeauty() {
   const b = section('beauty', '美顔', { home: 'r:beauty', glOnly: true, keys: BEAUTY_KEYS.slice(), reset: () => resetKeys(BEAUTY_KEYS, '美顔') });
   const top = el('div', 'frow'); top.style.cssText = 'display:flex;align-items:center;gap:10px;margin:2px 0 6px';
   const st = el('span', 'note'); st.id = 'face-status'; st.style.flex = '1'; syncers.push(() => { st.textContent = faceStatus(); });
   top.append(autoBeautyBtn(), st); b.appendChild(top);
+  b.appendChild(sub('スタイル（スワイプ / クリック）')); b.appendChild(beautyStrip());
   const look = k => pslider(k, { set: v => { P[k] = v; invalidate(0); if (S.cur && !S.cur.faces && v) ensureFaces(S.cur).catch(() => {}); } });
   b.appendChild(sub('肌')); SKIN_KEYS.forEach(k => b.appendChild(look(k)));
   b.appendChild(sub('顔の形')); SHAPE_KEYS.forEach(k => b.appendChild(look(k)));
@@ -5189,7 +5343,7 @@ const SCTL = {
   fx: [['grain', 'grain'], ['dust', 'dust'], ['leak', 'leak'], ['tilt', 'blur'], ['halation', 'halo'], ['glow', 'glow'], ['diffuse', 'soft'], ['vignette', 'vig'], ['scratches', 'dust'], ['motion', 'blur'], ['ca', 'fringe']]
 };
 const STOOL_KEYS = { light: ['exposure', 'contrast', 'highlights', 'shadows', 'whites', 'blacks'], color: ['temp', 'tint', 'vibrance', 'saturation', 'hsl'], fx: ['grain', 'dust', 'scratches', 'leak', 'tilt', 'motion', 'halation', 'glow', 'diffuse', 'vignette', 'ca', 'bloom'], crop: ['geo'], frame: ['frame', 'text'], looks: ['look'], beauty: BEAUTY_KEYS };
-S.stool = 'looks'; S.sctl = { light: 'exposure', color: 'temp', fx: 'grain', beauty: 'skinSmooth' }; S.targetMode = 'lum'; S.paint = { mode: 'light', size: 10, flow: 55 }; S.colorTouch = 'hs';
+S.stool = 'looks'; S.bmode = store.get('bmode', 'style'); S.sctl = { light: 'exposure', color: 'temp', fx: 'grain', beauty: 'skinSmooth' }; S.targetMode = 'lum'; S.paint = { mode: 'light', size: 10, flow: 55 }; S.colorTouch = 'hs';
 const PANES = {};
 function buildSimple() {
   const host = $('#spanel'), bar = $('#stools');
@@ -5271,6 +5425,14 @@ function buildCtlPane(host, tool) {
   const syncExtra = () => { extra.querySelectorAll('[data-for]').forEach(r => { const f = r.dataset.for; r.hidden = !(f === 'paint' ? S.paintOn : f === 'leak' ? S.sctl.fx === 'leak' : f === 'blur' ? S.sctl.fx === 'tilt' || S.sctl.fx === 'motion' : f === 'touch'); }); if (pane._pd) { pane._pd.hidden = !S.paintOn; dl.hidden = !!S.paintOn; } };
   syncers.push(syncExtra);
   pane.append(note, chips, extra, dl); if (pane._pd) pane.appendChild(pane._pd);
+  if (tool === 'beauty') {
+    // two views of the same panel height as Looks: the style strip (swipe / click), or the fine controls (chips + dial)
+    const bs = beautyStrip(), row = el('div', 'bmrow');
+    const sg = seg([['style', 'スタイル'], ['fine', '細かく調整']], () => S.bmode, v => { S.bmode = v; store.set('bmode', v); syncB(); });
+    row.append(sg, autoBeautyBtn()); extra.hidden = true; extra.style.display = 'none';
+    const syncB = () => { const st = S.bmode !== 'fine'; bs.hidden = !st; note.hidden = st; chips.hidden = st; dl.hidden = st; if (st) requestAnimationFrame(() => window.dispatchEvent(new Event('resize'))); else requestAnimationFrame(() => dl.draw && dl.draw()); };
+    pane.insertBefore(row, note); pane.insertBefore(bs, note); syncers.push(syncB); syncB();
+  }
   if (tool === 'light') note.textContent = 'Or press on the photo and drag';
   if (tool === 'color') note.textContent = 'Or drag on a colour in the photo';
   host.appendChild(pane); pick(S.sctl[tool]); return pane;
@@ -5852,8 +6014,11 @@ function dragCrop(g, x, y) {
   if (!cropInside(S.cur, P.geo, c)) return;
   P.geo.crop = c; S.cropManual = true; g.moved = true; invalidate(0);
 }
+// Controls that float over the photo (start screen, buttons, toasts) must get their own clicks. Safari/WebKit sends the
+// click to the element holding pointer capture, so capturing here would swallow a single click on them (Mac Safari).
+const VIEW_CTL = 'button,a,input,select,textarea,label,[role=button],[contenteditable],#ask,#toolbar2,#scope,#cta';
 viewEl.addEventListener('pointerdown', e => {
-  if (e.target.closest('#ask,#toolbar2,#scope')) return;
+  if (e.target.closest(VIEW_CTL)) { if (e.target.closest('#invite')) { endIntro(); } return; }
   if (e.pointerType === 'mouse' && e.button > 1) return;
   e.preventDefault(); endIntro(); hideInvite(true); if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur();
   viewEl.setPointerCapture(e.pointerId);
@@ -6619,7 +6784,7 @@ async function nameLook(refCanvas, d) {
     return name ? { name, description: desc, byClaude: true } : fallback();
   } catch (e) { return Object.assign(fallback(), { err: clMsg(e) }); }
 }
-function pickFile(cb) { const i = el('input'); i.type = 'file'; i.accept = 'image/*'; i.hidden = true; i.onchange = () => { const f = i.files && i.files[0]; i.remove(); if (f) cb(f); }; appEl.appendChild(i); i.click(); }
+function pickFile(cb) { const i = el('input'); i.type = 'file'; if (!IS_MAC) i.accept = 'image/*'; i.hidden = true; i.onchange = () => { const f = i.files && i.files[0]; i.remove(); if (f) cb(f); }; appEl.appendChild(i); i.click(); }
 function openReference() {
   if (!S.cur) return;
   pickFile(async f => {
@@ -8594,7 +8759,7 @@ viewEl.addEventListener('pointerup', () => { if (!healDrag) return; const h = he
   if (!h.moved && h.what === 'spot') { P.spots.splice(P.spots.indexOf(h.o), 1); invalidate(0); commit('Heal spot removed'); return; }   // a click on a spot, without moving, removes it
   if (h.moved) commit(h.what === 'src' ? 'Heal source moved' : 'Heal spot moved'); });
 viewEl.addEventListener('pointerdown', e => {
-  if (S.tool !== 'heal' || e.button || e.target.closest('#toolbar2,#ask,#cta,#scope')) return; e.stopImmediatePropagation(); e.preventDefault();
+  if (S.tool !== 'heal' || e.button || e.target.closest(VIEW_CTL)) return; e.stopImmediatePropagation(); e.preventDefault();
   const r = viewEl.getBoundingClientRect(), s = scr2src(e.clientX - r.left, e.clientY - r.top); if (s[0] < -0.2 || s[0] > 1.2 || s[1] < -0.2 || s[1] > 1.2) return;
   try { viewEl.setPointerCapture(e.pointerId); } catch (er) {}
   const asp = S.cur.w / S.cur.h, hs = P.spots.findIndex(o => Math.hypot((o.x + o.dx - s[0]) * asp, o.y + o.dy - s[1]) < o.r), hit = P.spots.findIndex(o => Math.hypot((o.x - s[0]) * asp, o.y - s[1]) < o.r);
@@ -9466,6 +9631,7 @@ function small2D() { if (!r2d) return null; const c = small2D.c || (small2D.c = 
 // ============================================================================
 function wire() {
   $('#b-open').onclick = () => $('#file').click();
+  if (IS_MAC) $('#file').removeAttribute('accept');
   $('#file').addEventListener('change', e => { const f = [...e.target.files]; e.target.value = ''; if (f.length) openFiles(f); });
   appEl.querySelectorAll('#g-tools [data-tool]').forEach(b => { b.onclick = () => setTool(S.tool === b.dataset.tool ? 'view' : b.dataset.tool); });
   syncers.push(() => appEl.querySelectorAll('#g-tools [data-tool]').forEach(b => b.classList.toggle('on', b.dataset.tool === S.tool)));
