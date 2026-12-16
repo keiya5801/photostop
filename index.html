@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Vignette - Professional photo editor (Copy)</title>
+<title>Vignette - 写真編集</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="artifact-thumbnail" href="thumb.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&family=Caveat:wght@500&family=Courier+Prime&family=Archivo:wght@800&display=swap">
@@ -12,7 +12,7 @@
   --ln:#262626; --ln2:#383838; --ln3:#4a4a4a;
   --t1:#ececec; --t2:#a9a9a9; --t3:#737373; --t4:#525252;
   --hi:#ffffff; --warn:#e0b25a; --red:#e2564a; --blu:#5a8fe0;
-  --f:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo","Noto Sans JP",Roboto,"Helvetica Neue",Arial,sans-serif;
   --m:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace;
   --gut:max(16px, env(safe-area-inset-left,0px)); --gutr:max(16px, env(safe-area-inset-right,0px));
   --r:3px;
@@ -31,7 +31,7 @@
 
 /* export: destinations first, file settings under More, a reward when it lands */
 .dlg .box.expbox{width:min(520px,100%)}
-.etargets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 10px}
+.etargets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 10px}
 .etg{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px 10px;border-radius:12px;border:1px solid var(--ln2);background:var(--bg2);color:var(--t2);min-height:112px;transition:border-color .15s,background .15s,transform .12s}
 .etg:active{transform:scale(.97)}
 .etg b{font-size:14px;color:var(--t1);font-weight:600}.etg .num{font-size:11px;color:var(--t3);text-align:center;line-height:1.3}
@@ -39,7 +39,8 @@
 .etg .shape{display:block;border:1.5px solid currentColor;border-radius:3px;margin:2px 0 4px;color:var(--t3)}
 .etg.on .shape{color:var(--t1);background:rgba(255,255,255,.06)}
 .etg.r45 .shape{width:32px;height:40px}.etg.r916 .shape{width:24px;height:42px}.etg.rcar .shape{width:46px;height:30px;border-style:dashed}.etg.rfull .shape{width:44px;height:30px}
-.esum{display:flex;align-items:center;gap:10px;min-height:32px;margin-bottom:6px}.esum .sp{flex:1}.edims{color:var(--t1);font-size:13px}
+.etg.rsns .shape{width:40px;height:40px;border:none;background:linear-gradient(currentColor,currentColor) 0 0/18px 22px no-repeat,linear-gradient(currentColor,currentColor) 22px 0/14px 26px no-repeat,linear-gradient(currentColor,currentColor) 0 28px/36px 12px no-repeat;opacity:.55}
+.etg.rcol .shape{width:34px;height:42px;border:none;background:linear-gradient(currentColor,currentColor) 0 0/34px 20px no-repeat,linear-gradient(currentColor,currentColor) 0 23px/16px 19px no-repeat,linear-gradient(currentColor,currentColor) 19px 23px/15px 19px no-repeat;opacity:.55}.esum{display:flex;align-items:center;gap:10px;min-height:32px;margin-bottom:6px}.esum .sp{flex:1}.edims{color:var(--t1);font-size:13px}
 .linkb{color:var(--t1);text-decoration:underline;text-underline-offset:3px;font-size:13px;min-height:36px}
 .emore{border-top:1px solid var(--ln);margin-top:6px;padding-top:6px}.emore summary{cursor:pointer;color:var(--t2);font-size:13px;padding:8px 0;list-style:none}.emore summary::-webkit-details-marker{display:none}.emore summary::after{content:" \203A";display:inline-block;transition:transform .2s}.emore[open] summary::after{transform:rotate(90deg)}
 .esz{display:flex;gap:6px;align-items:center;min-width:0;flex-wrap:wrap}.esz .tin{width:86px}
@@ -684,6 +685,40 @@ kbd{font:500 10.5px var(--m);background:var(--bg3);border:1px solid var(--ln2);b
 .story-pick{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 .story-pick .lref{width:64px;height:46px}
 .story-pick canvas{width:100%;height:100%;display:block}
+.dlg .box.wide3{width:min(980px,100%)}
+.rfm-h{font-size:11px;color:var(--t3);margin:2px 0 6px}
+.lref{position:relative}
+.lref.cur{outline-color:#5b8cff;opacity:1}
+.col-n{position:absolute;top:2px;left:2px;min-width:16px;height:16px;border-radius:8px;background:#5b8cff;color:#fff;font-size:10px;line-height:16px;text-align:center;padding:0 3px}
+.rico{display:inline-block;border:1.5px solid currentColor;border-radius:2px;flex:none}
+.rfm-fmts{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px;margin-bottom:12px}
+.rfm-f{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:8px;align-items:center;text-align:left;padding:7px 9px;border:1px solid var(--ln2);border-radius:10px;background:var(--bg2);color:var(--t3)}
+.rfm-f .rico{grid-row:1/3;justify-self:center}
+.rfm-f b{font-size:12px;color:var(--t1);font-weight:600}
+.rfm-f .num{font-size:10px;color:var(--t3)}
+.rfm-f.on{border-color:var(--t1);background:var(--bg3);color:var(--t1)}
+.rfm-grid{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}
+.rfm-c{display:flex;flex-direction:column;gap:4px;padding:10px;border:1px solid var(--ln);border-radius:12px;background:var(--bg2)}
+.rfm-c canvas{height:220px;width:auto;max-width:100%;border-radius:4px;box-shadow:0 8px 24px rgba(0,0,0,.4);align-self:center}
+.rfm-ct{font-weight:600;color:var(--t1);font-size:12px}
+.rfm-cs{color:var(--t3);font-size:10px}
+.rfm-ctl{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:4px}
+.rfm-ctl input[type=range]{width:90px}
+.col{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px;align-items:start}
+.col-prev{display:flex;justify-content:center;align-items:flex-start;background:var(--bg0);border-radius:10px;padding:12px}
+#col-prev{max-width:100%;max-height:min(66vh,620px);width:auto;height:auto;box-shadow:0 12px 40px rgba(0,0,0,.5);border-radius:3px}
+.col-fmts{display:flex;flex-wrap:wrap;gap:4px}
+.col-f{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 8px;border:1px solid var(--ln2);border-radius:14px;color:var(--t2);font-size:11px;white-space:nowrap}
+.col-f.on{background:#e4e4e4;color:#0c0c0c;border-color:#e4e4e4}
+.col-tplh{display:flex;align-items:center;gap:6px;margin:8px 0 6px}
+.col-tplh>span{flex:1;color:var(--t2)}
+.col-tpls{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.col-t{padding:3px;border-radius:5px;border:1.5px solid transparent;line-height:0}
+.col-t.on{border-color:#5b8cff}
+.col-z{display:flex;align-items:center;gap:8px}
+.col-z input{flex:1;min-width:0}
+.col-color{width:28px;height:28px;padding:0;border:none;background:none;flex:none;cursor:pointer}
+@media (max-width:820px){.col{grid-template-columns:1fr}#col-prev{max-height:52vh}.rfm-c canvas{height:170px}}
 .set-refs .lref{width:64px;height:46px}
 .set-refs .lref.med{display:flex;align-items:center;justify-content:center;font-size:11px;line-height:1.15;text-align:center;background:var(--bg2);color:var(--t2);padding:4px}
 .set-car{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 2px 12px;margin:6px 0}
@@ -1063,7 +1098,7 @@ kbd{font:500 10.5px var(--m);background:var(--bg3);border:1px solid var(--ln2);b
 
 <div id="app" data-tool="view">
   <header id="top">
-    <div class="brand"><i></i><span>Vignette</span></div>
+    <div class="brand"><i></i><span data-notr>Vignette</span></div>
     <button class="ib" id="b-lib" data-tip="Library  G" aria-label="Library"><svg class="i"><use href="#i-grid"/></svg></button>
     <button class="btn pri pro-only only-d" id="b-open"><svg class="i"><use href="#i-open"/></svg>Open photo</button>
     <input type="file" id="file" accept="image/*,.cr2,.cr3,.crw,.nef,.nrw,.arw,.srf,.sr2,.dng,.raf,.orf,.rw2,.rwl,.pef,.srw,.x3f,.3fr,.fff,.iiq,.mos,.erf,.kdc,.dcr,.mrw,.mef,.gpr" multiple hidden>
@@ -1168,6 +1203,7 @@ kbd{font:500 10.5px var(--m);background:var(--bg3);border:1px solid var(--ln2);b
   </div>
   <div id="toast" role="status"></div>
 </div>
+<script src="i18n-ja.js"></script>
 <script>
 (() => { 'use strict';
 // ============================================================================
@@ -2590,7 +2626,7 @@ function fitCrop(img, geo, base) {
   for (let i = 0; i < 22; i++) { const k = (lo + hi) / 2; const c = [cx - base[2] * k / 2, cy - base[3] * k / 2, base[2] * k, base[3] * k]; if (cropInside(img, geo, c)) lo = k; else hi = k; }
   return [cx - base[2] * lo / 2, cy - base[3] * lo / 2, base[2] * lo, base[3] * lo];
 }
-const ASPECTS = [['orig', 'Original'], ['free', 'Free'], ['1:1', '1:1'], ['4:5', '4:5'], ['5:4', '5:4'], ['3:2', '3:2'], ['2:3', '2:3'], ['16:9', '16:9'], ['9:16', '9:16']];
+const ASPECTS = [['orig', 'Original'], ['free', 'Free'], ['1:1', '1:1'], ['4:5', '4:5'], ['5:4', '5:4'], ['3:4', '3:4'], ['4:3', '4:3'], ['3:2', '3:2'], ['2:3', '2:3'], ['16:9', '16:9'], ['9:16', '9:16'], ['1.91:1', '1.91:1'], ['1:1.91', '1:1.91']];
 function aspectValue(img, geo) { // desired crop width/height in pixels, or 0 for free
   const a = geo.aspect; if (a === 'free') return 0; const [fw, fh] = frameSize(img, geo);
   if (a === 'orig') return fw / fh; const [x, y] = a.split(':').map(Number); return x / y;
@@ -2931,7 +2967,7 @@ function decodeRecipe(str) { try { return JSON.parse(new TextDecoder().decode(b6
 // what "copy settings" carries: the look of the picture, not its framing or painted masks
 const DEVELOP_KEYS = Object.keys(DEF).filter(k => k !== 'geo' && k !== 'masks' && k !== 'spots' && k !== 'frame' && k !== 'text');
 const FRAME_STYLES = [['none', 'None'], ['white', 'White'], ['black', 'Black'], ['color', 'Colour'], ['film', 'Strip'], ['instant', 'Instant'], ['rounded', 'Rounded'], ['ticket', 'Ticket'], ['scrap', 'Scrapbook'], ['gallery', 'Gallery']];
-const FRAME_ASPECTS = [['fit', 'Fit'], ['1:1', '1:1'], ['4:5', '4:5'], ['9:16', '9:16'], ['3:2', '3:2']];
+const FRAME_ASPECTS = [['fit', 'Fit'], ['1:1', '1:1'], ['4:5', '4:5'], ['3:4', '3:4'], ['9:16', '9:16'], ['16:9', '16:9'], ['3:2', '3:2'], ['1.91:1', '1.91:1']];
 const TEXT_FONTS = [['sans', 'Grotesk', '600 {s}px "Inter", "Helvetica Neue", Arial, sans-serif'], ['serif', 'Didone', 'italic 400 {s}px "Playfair Display", "Didot", "Bodoni 72", Georgia, serif'],
   ['mono', 'Typewriter', '500 {s}px "Courier Prime", "American Typewriter", "Courier New", ui-monospace, monospace'], ['hand', 'Script', '500 {s}px "Caveat", "Bradley Hand", "Segoe Print", "Comic Sans MS", cursive'], ['wide', 'Display', '800 {s}px "Archivo", "Helvetica Neue", Arial Black, sans-serif'], ['mast', 'Masthead', '700 {s}px "Playfair Display", "Didot", "Bodoni 72", Georgia, serif']];
 // ============================================================================
@@ -3442,7 +3478,7 @@ function drawView() {
   const vr4 = [rb[0] / vw, rb[1] / vh, rb[2] / vw, rb[3] / vh], vkey = JSON.stringify([vr4, glc.width, glc.height, viewGen, Object.assign({}, vo, { pipeB: 0 })]);
   if (vkey !== drawView.key) { drawView.key = vkey; E.view(mainPipe, vr4, vo); }
   if (vo.ovMode === 2 && !reduceMotion) { clearTimeout(drawView.ant); drawView.ant = setTimeout(schedule, 60); }   // the marching edge marches
-  const zt = S.zoom == null ? 'Fit' : Math.round(curZoom() * DPR() * 100) + '%'; const zv = $('#zoomv'); if (zv.textContent !== zt) zv.textContent = zt;
+  const zt = S.zoom == null ? 'Fit' : Math.round(curZoom() * DPR() * 100) + '%'; const zv = $('#zoomv'); if (zv.dataset.v !== zt) { zv.dataset.v = zt; zv.textContent = zt; }
 }
 
 // ---- history ---------------------------------------------------------------------------
@@ -3925,7 +3961,8 @@ function renderLibFoot() {
   act('set', 'Edit as a set', () => { if (n > SET_MAX) { toast('Select up to ' + SET_MAX + ' photos for a set'); return; } openSet(list); }, 'lib-set', 2);
   act('wand', 'Quick develop', () => libQuickDialog(list), 'lib-quick');
   if (typeof cullAvailable === 'function' && cullAvailable()) act('sparkle', 'Suggest picks', () => cullDialog(list), 'lib-cull', 2);
-  act('layout', 'Story', () => { if (n < 2 || n > 4) { toast('Select 2 to 4 photos for a story'); return; } openStory(list); }, 'lib-story', 2);
+  act('layout', 'コラージュ', () => { if (n > 9) { toast('コラージュに使えるのは 9 枚までです'); return; } openCollage(list); }, 'lib-story', 1);
+  act('crop', 'SNSサイズ', () => openReframe(list.slice(0, 20)), 'lib-sns', 1);
   act('layers', 'Virtual copy', () => libVirtualCopy(list), 'lib-vc');
   act('export', 'Export', () => libExportDialog(list), 'lib-export');
   act('info', 'Info', () => libInfo(list[0]), 'lib-info');
@@ -5191,7 +5228,7 @@ function setPaint(on) {
 function buildCropPane(host) {
   const pane = el('div', 'spane'); pane.dataset.pane = 'crop';
   const ar = el('div', 'srow');
-  for (const [id, name] of [['orig', 'Original'], ['free', 'Free'], ['1:1', '1:1'], ['4:5', '4:5'], ['9:16', '9:16'], ['3:2', '3:2'], ['16:9', '16:9']]) {
+  for (const [id, name] of [['orig', 'Original'], ['free', 'Free'], ['1:1', '1:1'], ['4:5', '4:5'], ['3:4', '3:4'], ['9:16', '9:16'], ['3:2', '3:2'], ['16:9', '16:9'], ['1.91:1', '1.91:1']]) {
     const c = el('button', 'chip', name); c.type = 'button'; c.onclick = () => { P.geo.aspect = id; S.cropManual = false; if (id !== 'free') P.geo.crop = fitCrop(S.cur, P.geo, maxCrop(S.cur, P.geo)); syncAll(); invalidate(0); commit('Aspect ' + name); };
     syncers.push(() => c.classList.toggle('on', P.geo.aspect === id)); ar.appendChild(c); }
   let base = null;
@@ -5227,7 +5264,7 @@ function showInvite() { // the first screen: your own photos first; three sample
   list.forEach((img, k) => { const b = el('button', 'itile'); b.type = 'button'; if (k === 0) b.id = 'inv-sample'; b.dataset.key = img.key; const cv = el('canvas'); cv.width = 240; cv.height = 180;
     b.append(cv, el('span', null, img.name)); b.setAttribute('aria-label', 'Try the sample photo: ' + img.name); b.onclick = () => { if (S.cur !== img) selectImage(img); hideInvite(false); }; b._img = img; tiles.appendChild(b); });
   demos.append(el('div', 'ilab', list.length > 1 ? 'Or try one of these' : 'Or try a sample photo'), tiles);
-  const mark = el('div', 'imark'); mark.append(el('i'), el('span', null, APP_NAME));
+  const mark = el('div', 'imark'); mark.append(el('i'), el('span', null, APP_NAME)); mark.dataset.notr = '';
   const hero = el('div', 'ihero'); hero.setAttribute('aria-hidden', 'true'); const hcap = el('div', 'ihcap'), hstrip = el('div', 'ihstrip'); hero.append(hcap);
   const body = el('div', 'ibody'); body.append(mark, el('h4', null, 'Edit your photos here'), el('p', null, 'Pick one, a few, or a whole folder. They stay on this device: nothing is uploaded.'), big, demos);
   const left = el('div', 'ileft'); left.append(hero, hstrip);
@@ -7017,20 +7054,10 @@ async function openSet(list) {
   await build();
 }
 // ============================================================================
-// Templates for posting: a story of 2 to 4 photos, and a panorama carousel
+// Templates for posting: collages and SNS sizes (below), and a panorama carousel
 // (one wide photo cut into 3 to 10 slides that line up when swiped).
 // Everything is rendered through the full pipeline, then laid out here.
 // ============================================================================
-const STORY = { W: 1080, H: 1920 };
-const STORY_PAPERS = [['#f4f1ea', 'Paper'], ['#0d0d0d', 'Black'], ['#ffffff', 'White'], ['#d9cfc0', 'Sand']];
-// cells in a 1080x1920 frame for n photos, with a margin m and gap g
-function storyCells(n, style, m, g) {
-  const W = STORY.W, H = STORY.H, iw = W - 2 * m, ih = H - 2 * m;
-  if (style === 'film') { const ch = (ih - g * (n - 1)) / n; return Array.from({ length: n }, (_, i) => [m, m + i * (ch + g), iw, ch]); }
-  if (n === 2) { const ch = (ih - g) / 2; return [[m, m, iw, ch], [m, m + ch + g, iw, ch]]; }
-  if (n === 3) { const top = ih * 0.56, bh = ih - top - g, bw = (iw - g) / 2; return [[m, m, iw, top], [m, m + top + g, bw, bh], [m + bw + g, m + top + g, bw, bh]]; }
-  const cw = (iw - g) / 2, ch = (ih - g) / 2; return [[m, m, cw, ch], [m + cw + g, m, cw, ch], [m, m + ch + g, cw, ch], [m + cw + g, m + ch + g, cw, ch]];
-}
 function drawCover(x, img, cx, cy, cw, ch, r) {
   const s = Math.max(cw / img.width, ch / img.height), w = img.width * s, h = img.height * s;
   x.save(); x.beginPath(); rrect(x, cx, cy, cw, ch, r || 0); x.clip(); x.drawImage(img, cx + (cw - w) / 2, cy + (ch - h) / 2, w, h); x.restore();
@@ -7038,51 +7065,9 @@ function drawCover(x, img, cx, cy, cw, ch, r) {
 async function renderPhotoCanvas(img, long) {
   return withPhoto(img, async () => { const [ow, oh] = outSize(img, P.geo), full = Math.max(ow, oh), l = Math.min(long, full), s = l / full; return renderCanvas(P, Math.max(8, Math.round(ow * s)), Math.max(8, Math.round(oh * s)), s, 1); });
 }
-async function composeStory(canvases, o) {
-  const cv = document.createElement('canvas'); cv.width = STORY.W; cv.height = STORY.H; const x = cv.getContext('2d');
-  x.fillStyle = o.paper; x.fillRect(0, 0, cv.width, cv.height);
-  const cells = storyCells(canvases.length, o.style, o.margin, o.gap);
-  cells.forEach((c, i) => drawCover(x, canvases[i], c[0], c[1], c[2], c[3], o.round ? 18 : 0));
-  if (o.caption) { await loadFonts({ text: [{ font: 'serif' }] }); x.fillStyle = o.paper === '#0d0d0d' ? '#efefef' : '#1d1d1d'; x.font = 'italic 46px "Playfair Display", Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(o.caption.slice(0, 60), STORY.W / 2, STORY.H - o.margin / 2); }
-  return cv;
-}
 function storyPool() { // your photos first, newest library photos next; the sample only if there is nothing else
   const pool = []; const add = i => { if (i && i.kind === 'user' && pool.indexOf(i) < 0) pool.push(i); }; add(S.cur); S.imgs.forEach(add); S.lib.slice().sort((a, b) => ((b.lib && b.lib.added) || 0) - ((a.lib && a.lib.added) || 0)).forEach(add);
   if (pool.length < 2) S.imgs.filter(i => i.kind === 'sample' || i.kind === 'demo').forEach(i => { if (pool.indexOf(i) < 0) pool.push(i); }); return pool; }
-async function openStory(preset) {
-  const pool = storyPool(); let chosen = (preset && preset.length ? preset : pool).slice(0, 4); if (chosen.length < 2) chosen = pool.slice(0, Math.min(4, pool.length));
-  if (chosen.length < 2) { toast('A story needs at least two photos. Open or import another.'); return; }
-  const o = { style: 'grid', paper: STORY_PAPERS[0][0], margin: 64, gap: 24, round: false, caption: '' };
-  const b = el('div', 'story'), prev = el('canvas'); prev.id = 'story-prev'; prev.width = 270; prev.height = 480;
-  const side = el('div', 'story-side'), pick = el('div', 'story-pick'), msg = el('span', 'msg');
-  const row = (label, c) => { const r = el('div', 'frow sm'); r.append(el('span', null, label), c); side.appendChild(r); return r; };
-  side.appendChild(el('p', 'note', 'Tap photos to choose 2 to 4. They are laid out on a 1080 × 1920 story.'));
-  side.appendChild(pick);
-  pool.slice(0, 16).forEach(img => { const t = el('button', 'lref' + (chosen.indexOf(img) >= 0 ? ' on' : '')); t.type = 'button'; t.title = img.name; const c = el('canvas'); c.width = 84; c.height = 60; const src = img.thumb && img.thumb.width ? img.thumb : null; if (src) drawCover(c.getContext('2d'), src, 0, 0, 84, 60); else if (img.lib && (img.lib.thumb || img.lib.thumb0)) createImageBitmap(img.lib.thumb || img.lib.thumb0).then(bm => drawCover(c.getContext('2d'), bm, 0, 0, 84, 60)); t.appendChild(c);
-    t.onclick = () => { const k = chosen.indexOf(img); if (k >= 0) { if (chosen.length > 2) chosen.splice(k, 1); } else if (chosen.length < 4) chosen.push(img); else { chosen.shift(); chosen.push(img); } pick.querySelectorAll('.lref').forEach((q, j) => q.classList.toggle('on', chosen.indexOf(pool[j]) >= 0)); redraw(); }; pick.appendChild(t); });
-  row('Layout', seg([['grid', 'Grid'], ['film', 'Strip']], () => o.style, v => { o.style = v; redraw(); }));
-  const pp = el('div', 'srow pro'); STORY_PAPERS.forEach(([c, n]) => { const s = el('button', 'sw'); s.type = 'button'; s.style.background = c; s.title = n; s.setAttribute('aria-label', 'Paper ' + n); s.onclick = () => { o.paper = c; pp.querySelectorAll('.sw').forEach(q => q.classList.toggle('on', q === s)); redraw(); }; if (c === o.paper) s.classList.add('on'); pp.appendChild(s); }); row('Paper', pp);
-  row('Margin', seg([[24, 'Thin'], [64, 'Gallery'], [120, 'Wide']], () => o.margin, v => { o.margin = v; o.gap = Math.round(v * 0.38); redraw(); }));
-  row('Corners', seg([[false, 'Square'], [true, 'Rounded']], () => o.round, v => { o.round = v; redraw(); }));
-  const cap = el('input', 'tin'); cap.placeholder = 'A line under the photos (optional)'; cap.maxLength = 60; cap.oninput = () => { o.caption = cap.value; redraw(); }; cap.onkeydown = e => e.stopPropagation(); row('Caption', cap);
-  b.append(prev, side);
-  const ft = el('div', 'ft'), go = el('button', 'btn pri', 'Export story'); go.type = 'button'; go.id = 'story-go'; ft.append(msg, go);
-  openDialog('Story', b, ft); dlgEl.querySelector('.box').classList.add('wide2');
-  const cache = new Map(); let seq = 0;
-  async function canvasesFor(long) { const out = []; for (const img of chosen) { const k = img.id + ':' + long; if (!cache.has(k)) cache.set(k, await renderPhotoCanvas(img, long)); out.push(cache.get(k)); } return out; }
-  async function redraw() {
-    const my = ++seq; msg.textContent = 'Laying out…';
-    const cs = await canvasesFor(720); if (my !== seq || cs.some(c => !c)) return;
-    const cv = await composeStory(cs, o); const x = prev.getContext('2d'); x.clearRect(0, 0, prev.width, prev.height); x.drawImage(cv, 0, 0, prev.width, prev.height); msg.textContent = chosen.length + ' photos';
-  }
-  go.onclick = async () => {
-    go.disabled = true; msg.textContent = 'Rendering at full quality…'; await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
-    const cs = await canvasesFor(1920); const cv = await composeStory(cs, o); const blob = await canvasBlob(cv, 'image/jpeg', 0.92);
-    __last.story = { w: cv.width, h: cv.height, n: chosen.length, size: blob.size };
-    msg.textContent = await deliver(blob, APP_SLUG + '-story.jpg', b); go.disabled = false;
-  };
-  redraw();
-}
 // panorama carousel: one photo, cut into N slides of 4:5 (or 1:1) that join seamlessly
 function carouselSlices(src, n, aspect) {
   const sh = aspect === '1:1' ? 1080 : 1350, sw = 1080, W = sw * n, s = Math.max(W / src.width, sh / src.height), dw = src.width * s, dh = src.height * s, ox = (W - dw) / 2, oy = (sh - dh) / 2, out = [];
@@ -7117,6 +7102,297 @@ async function openCarousel() {
   };
   redraw();
 }
+// ---- SNS: one photo in several sizes at once, and several photos on one canvas ---------------------------------
+// Crops start on the faces (found on the rendered picture, so any crop or rotation is already in it) or, with no
+// face, on the busiest part of the picture. Every crop can be dragged and zoomed.
+const SNS_FORMATS = [
+  { id: 'ig45', name: 'Instagram 縦長', ar: '4:5', W: 1080, H: 1350 },
+  { id: 'ig11', name: 'Instagram 正方形', ar: '1:1', W: 1080, H: 1080 },
+  { id: 'ig34', name: 'Instagram 3:4', ar: '3:4', W: 1080, H: 1440 },
+  { id: 'story', name: 'ストーリーズ・リール・TikTok', ar: '9:16', W: 1080, H: 1920 },
+  { id: 'x169', name: 'X（旧Twitter）', ar: '16:9', W: 1600, H: 900 },
+  { id: 'fb', name: 'Facebook・リンク画像', ar: '1.91:1', W: 1200, H: 628 },
+  { id: 'yt', name: 'YouTube サムネイル', ar: '16:9', W: 1280, H: 720 },
+  { id: 'pin', name: 'Pinterest', ar: '2:3', W: 1000, H: 1500 },
+];
+const snsFmt = id => SNS_FORMATS.find(f => f.id === id) || SNS_FORMATS[0];
+const imgBase = img => String(img.name || 'photo').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-').toLowerCase() || 'photo';
+const focusCache = new WeakMap();
+async function focusOf(cv) {   // {x0,y0,x1,y1,cx,cy,faces} in 0..1 of the rendered picture
+  if (focusCache.has(cv)) return focusCache.get(cv);
+  let f = null;
+  try {
+    const lm = await loadFaceModel(), sc = Math.min(1, 1024 / Math.max(cv.width, cv.height)); let src = cv;
+    if (sc < 1) { src = document.createElement('canvas'); src.width = Math.round(cv.width * sc); src.height = Math.round(cv.height * sc); src.getContext('2d').drawImage(cv, 0, 0, src.width, src.height); }
+    const boxes = (lm.detect(src).faceLandmarks || []).map(L => { let x0 = 1, y0 = 1, x1 = 0, y1 = 0; for (const q of L) { x0 = Math.min(x0, q.x); x1 = Math.max(x1, q.x); y0 = Math.min(y0, q.y); y1 = Math.max(y1, q.y); } const w = x1 - x0, h = y1 - y0; return [x0 - w * 0.2, y0 - h * 0.45, x1 + w * 0.2, y1 + h * 0.12, w * h]; }).filter(b => b[2] - b[0] > 0.03);
+    if (boxes.length) { const big = Math.max(...boxes.map(b => b[4])), keep = boxes.filter(b => b[4] > big * 0.15);
+      f = { x0: Math.min(...keep.map(b => b[0])), y0: Math.min(...keep.map(b => b[1])), x1: Math.max(...keep.map(b => b[2])), y1: Math.max(...keep.map(b => b[3])), faces: keep.length }; }
+  } catch (e) { __last.focusError = String(e && e.message || e); }
+  if (!f) f = detailFocus(cv);
+  f.x0 = clamp(f.x0, 0, 1); f.x1 = clamp(f.x1, 0, 1); f.y0 = clamp(f.y0, 0, 1); f.y1 = clamp(f.y1, 0, 1); f.cx = (f.x0 + f.x1) / 2; f.cy = (f.y0 + f.y1) / 2;
+  focusCache.set(cv, f); return f;
+}
+function detailFocus(cv) {   // where the edges and colour are, pulled a little toward the middle
+  const n = 48, land = cv.width >= cv.height, w = land ? n : Math.max(8, Math.round(n * cv.width / cv.height)), h = land ? Math.max(8, Math.round(n * cv.height / cv.width)) : n;
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(cv, 0, 0, w, h); const d = x.getImageData(0, 0, w, h).data;
+  const Y = (i, j) => { const k = (j * w + i) * 4; return 0.3 * d[k] + 0.59 * d[k + 1] + 0.11 * d[k + 2]; };
+  let sw = 0, sx = 0, sy = 0, sxx = 0, syy = 0;
+  for (let j = 1; j < h - 1; j++) for (let i = 1; i < w - 1; i++) {
+    const k = (j * w + i) * 4, sat = Math.max(d[k], d[k + 1], d[k + 2]) - Math.min(d[k], d[k + 1], d[k + 2]);
+    const g = Math.abs(Y(i + 1, j) - Y(i - 1, j)) + Math.abs(Y(i, j + 1) - Y(i, j - 1)) + sat * 0.25, u = i / w, v = j / h;
+    const wt = g * g * (1 - 0.6 * (Math.abs(u - 0.5) + Math.abs(v - 0.5)));
+    sw += wt; sx += wt * u; sy += wt * v; sxx += wt * u * u; syy += wt * v * v;
+  }
+  if (!(sw > 0)) return { x0: 0.3, y0: 0.3, x1: 0.7, y1: 0.7, faces: 0 };
+  const ux = sx / sw, uy = sy / sw, mx = ux * 0.7 + 0.15, my = uy * 0.7 + 0.47 * 0.3, dx = Math.sqrt(Math.max(0, sxx / sw - ux * ux)), dy = Math.sqrt(Math.max(0, syy / sw - uy * uy));
+  return { x0: mx - dx, y0: my - dy, x1: mx + dx, y1: my + dy, faces: 0 };
+}
+// the part of a picture (aspect sa) that fills a slot of aspect ta at zoom z around (cx, cy): [x, y, w, h] in 0..1
+function cropWin(sa, ta, z, cx, cy) {
+  let w = 1, h = 1; if (sa > ta) w = ta / sa; else h = sa / ta; w /= z || 1; h /= z || 1;
+  return [clamp(cx - w / 2, 0, 1 - w), clamp(cy - h / 2, 0, 1 - h), w, h];
+}
+function autoCenter(f, sa, ta, z) {   // faces sit a little above the middle; with no face, the detail is centred
+  const c = cropWin(sa, ta, z || 1, 0.5, 0.5); let cx = f.cx, cy = f.cy;
+  if (f.faces) cy = f.y0 + (f.y1 - f.y0) * 0.5 + c[3] * 0.08;
+  return [clamp(cx, c[2] / 2, 1 - c[2] / 2), clamp(cy, c[3] / 2, 1 - c[3] / 2)];
+}
+function clampCenter(s, sa, ta) { const c = cropWin(sa, ta, s.z, 0.5, 0.5); s.cx = clamp(s.cx, c[2] / 2, 1 - c[2] / 2); s.cy = clamp(s.cy, c[3] / 2, 1 - c[3] / 2); }
+// one picture into one slot. s: {cx, cy, z, fit}; fit shows all of it on a blurred copy (or a colour)
+function drawSlot(x, src, s, X, Y, W, H, r, fill) {
+  x.save(); x.beginPath(); rrect(x, X, Y, W, H, r || 0); x.clip(); x.imageSmoothingQuality = 'high';
+  if (s.fit) {
+    if (fill && fill[0] === '#') { x.fillStyle = fill; x.fillRect(X, Y, W, H); }
+    else { const k = Math.max(W / src.width, H / src.height) * 1.15; x.filter = 'blur(' + Math.round(Math.max(W, H) * 0.035) + 'px) brightness(.75) saturate(1.1)'; x.drawImage(src, X + (W - src.width * k) / 2, Y + (H - src.height * k) / 2, src.width * k, src.height * k); x.filter = 'none'; }
+    const k = Math.min(W / src.width, H / src.height) * Math.min(1, s.z || 1), w = src.width * k, h = src.height * k; x.drawImage(src, X + (W - w) / 2, Y + (H - h) / 2, w, h);
+  } else { const c = cropWin(src.width / src.height, W / H, s.z, s.cx, s.cy); x.drawImage(src, c[0] * src.width, c[1] * src.height, c[2] * src.width, c[3] * src.height, X, Y, W, H); }
+  x.restore();
+}
+function thumbButton(img, cls) {   // a small picture of a photo, for the pickers
+  const t = el('button', 'lref' + (cls ? ' ' + cls : '')); t.type = 'button'; t.title = img.name; const c = el('canvas'); c.width = 84; c.height = 60;
+  const src = img.thumb && img.thumb.width ? img.thumb : null;
+  if (src) drawCover(c.getContext('2d'), src, 0, 0, 84, 60); else if (img.lib && (img.lib.thumb || img.lib.thumb0)) createImageBitmap(img.lib.thumb || img.lib.thumb0).then(bm => drawCover(c.getContext('2d'), bm, 0, 0, 84, 60)).catch(() => {});
+  t.appendChild(c); return t;
+}
+function ratioIcon(ar, big) { const [a, b] = ar.split(':').map(Number), k = (big || 22) / Math.max(a, b), i = el('i', 'rico'); i.style.width = Math.round(a * k) + 'px'; i.style.height = Math.round(b * k) + 'px'; return i; }
+const renderCache = new Map();   // photo id + recipe + size -> rendered canvas, for the life of one dialog
+async function snsRender(img, long) { const k = img.id + ':' + long + ':' + JSON.stringify(img === S.cur ? P : img.P).length; if (!renderCache.has(k)) renderCache.set(k, await renderPhotoCanvas(img, long)); return renderCache.get(k); }
+
+// ---- one or more photos, many sizes ----
+async function openReframe(list) {
+  const pool = storyPool(); let photos = (list && list.length ? list : S.cur ? [S.cur] : pool.slice(0, 1)).slice(0, 20);
+  if (!photos.length) { toast('写真を開いてから使ってください'); return; }
+  pool.unshift(...photos.filter(p => pool.indexOf(p) < 0));
+  const R = Object.assign({ fmts: ['ig45', 'ig11', 'story'] }, store.get('reframe', {}));
+  R.fmts = (R.fmts || []).filter(id => SNS_FORMATS.some(f => f.id === id)); if (!R.fmts.length) R.fmts = ['ig45'];
+  const st = new Map(), key = (img, f) => img.id + ':' + f.id; let cur = photos[0], seq = 0;
+  renderCache.clear();
+  const b = el('div', 'rfm'), msg = el('span', 'msg');
+  const pick = el('div', 'story-pick'), fm = el('div', 'rfm-fmts'), grid = el('div', 'rfm-grid'); grid.id = 'rfm-grid';
+  b.append(el('div', 'rfm-h', '写真（タップで追加・切り替え、表示中の写真をもう一度タップで外す）'), pick, el('div', 'rfm-h', '書き出すサイズ（いくつでも選べます）'), fm, grid,
+    el('p', 'note', 'プレビューをドラッグで位置、マウスホイールかスライダーで拡大を調整できます。顔が写っていれば、最初から顔が中心にくるように合わせます。'));
+  const ft = el('div', 'ft'), go = el('button', 'btn pri', '書き出す'); go.type = 'button'; go.id = 'rfm-go'; ft.append(msg, go);
+  openDialog('SNSサイズで書き出し', b, ft); dlgEl.querySelector('.box').classList.add('wide3');
+  function syncPick() { pick.textContent = ''; pool.slice(0, 24).forEach(img => { const on = photos.indexOf(img) >= 0, t = thumbButton(img, (on ? 'on' : '') + (img === cur ? ' cur' : ''));
+    t.onclick = () => { const k = photos.indexOf(img); if (k < 0) { photos.push(img); cur = img; } else if (img !== cur) cur = img; else if (photos.length > 1) { photos.splice(k, 1); cur = photos[Math.min(k, photos.length - 1)]; } syncPick(); cards(); count(); }; pick.appendChild(t); }); }
+  function syncFmts() { fm.textContent = ''; SNS_FORMATS.forEach(f => { const c = el('button', 'rfm-f' + (R.fmts.indexOf(f.id) >= 0 ? ' on' : '')); c.type = 'button'; c.dataset.fmt = f.id;
+    c.append(ratioIcon(f.ar), el('b', null, f.name), el('span', 'num', f.ar + '  ·  ' + f.W + '×' + f.H));
+    c.onclick = () => { const k = R.fmts.indexOf(f.id); if (k >= 0) { if (R.fmts.length > 1) R.fmts.splice(k, 1); } else R.fmts.push(f.id); R.fmts.sort((a, b) => SNS_FORMATS.findIndex(q => q.id === a) - SNS_FORMATS.findIndex(q => q.id === b)); store.set('reframe', R); syncFmts(); cards(); count(); }; fm.appendChild(c); }); }
+  function count() { const n = photos.length * R.fmts.length; go.textContent = n > 1 ? n + ' 枚を書き出す（zip）' : '書き出す'; }
+  async function stateFor(img, f, src) {
+    const k = key(img, f); if (st.has(k)) return st.get(k);
+    const fo = await focusOf(src), sa = src.width / src.height, [cx, cy] = autoCenter(fo, sa, f.W / f.H, 1), s = { cx, cy, z: 1, fit: false, faces: fo.faces };
+    st.set(k, s); return s;
+  }
+  async function cards() {
+    const my = ++seq, img = cur; grid.textContent = ''; msg.textContent = '準備しています…';
+    const src = await snsRender(img, 1400); if (my !== seq || !dlgEl) return;
+    if (!src) { msg.textContent = 'この写真を読み込めませんでした。'; return; }
+    for (const id of R.fmts) {
+      const f = snsFmt(id), s = await stateFor(img, f, src); if (my !== seq) return;
+      const card = el('div', 'rfm-c'), cv = el('canvas'), k = 520 / Math.max(f.W, f.H); cv.width = Math.round(f.W * k); cv.height = Math.round(f.H * k);
+      const draw = () => { const x = cv.getContext('2d'); x.clearRect(0, 0, cv.width, cv.height); drawSlot(x, src, s, 0, 0, cv.width, cv.height, 0); };
+      const zr = el('input'); zr.type = 'range'; zr.min = 100; zr.max = 300; zr.value = Math.round(s.z * 100); zr.setAttribute('aria-label', '拡大'); zr.oninput = () => { s.z = zr.value / 100; clampCenter(s, src.width / src.height, f.W / f.H); draw(); };
+      const fit = el('button', 'chip' + (s.fit ? ' on' : ''), '全体を収める'); fit.type = 'button'; fit.title = '切り取らずに写真全体を入れ、余白はぼかした写真で埋めます';
+      fit.onclick = () => { s.fit = !s.fit; fit.classList.toggle('on', s.fit); draw(); };
+      const rs = el('button', 'chip', '自動に戻す'); rs.type = 'button'; rs.onclick = async () => { st.delete(key(img, f)); const n = await stateFor(img, f, src); Object.assign(s, n); zr.value = 100; fit.classList.remove('on'); draw(); };
+      const ctl = el('div', 'rfm-ctl'); ctl.append(el('span', 'num', '拡大'), zr, fit, rs);
+      card.append(el('div', 'rfm-ct', f.name), el('div', 'rfm-cs num', f.ar + '  ·  ' + f.W + ' × ' + f.H + ' px' + (s.faces ? '  ·  顔に合わせました' : '')), cv, ctl);
+      panZoom(cv, () => [{ r: [0, 0, cv.width, cv.height], s, src }], () => { zr.value = Math.round(s.z * 100); draw(); });
+      draw(); grid.appendChild(card);
+    }
+    msg.textContent = photos.length > 1 ? photos.length + ' 枚の写真 × ' + R.fmts.length + ' サイズ（上の写真をタップすると、ほかの写真の切り抜きも調整できます）' : '';
+  }
+  go.onclick = async () => {
+    go.disabled = true; const files = [], total = photos.length * R.fmts.length; let done = 0;
+    try {
+      for (const img of photos) {
+        const pre = await snsRender(img, 1400); if (!pre) continue; const sa = pre.width / pre.height;
+        let need = 1080; for (const id of R.fmts) { const f = snsFmt(id), s = await stateFor(img, f, pre), c = cropWin(sa, f.W / f.H, s.z, 0.5, 0.5), wpx = Math.max(f.W / c[2], f.H / c[3] * sa); need = Math.max(need, sa >= 1 ? wpx : wpx / sa); }
+        msg.textContent = '書き出し中… ' + done + ' / ' + total; await new Promise(r => setTimeout(r, 0));
+        const big = await renderPhotoCanvas(img, Math.round(Math.min(need, E.maxTex || 4096, 6000)));
+        for (const id of R.fmts) { const f = snsFmt(id), s = st.get(key(img, f)), cv = document.createElement('canvas'); cv.width = f.W; cv.height = f.H; drawSlot(cv.getContext('2d'), big, s, 0, 0, f.W, f.H, 0);
+          const bl = await canvasBlob(cv, 'image/jpeg', 0.92); files.push({ name: imgBase(img) + '-' + f.id + '-' + f.W + 'x' + f.H + '.jpg', data: new Uint8Array(await bl.arrayBuffer()), blob: bl }); done++; msg.textContent = '書き出し中… ' + done + ' / ' + total; }
+      }
+      __last.reframe = { n: files.length, names: files.map(f => f.name) };
+      if (!files.length) msg.textContent = '書き出せる写真がありませんでした。';
+      else if (files.length === 1) msg.textContent = await deliver(files[0].blob, files[0].name, b);
+      else msg.textContent = await deliver(makeZip(files.map(f => ({ name: f.name, data: f.data }))), APP_SLUG + '-sns-' + files.length + '.zip', b);
+    } catch (e) { console.warn(e); msg.textContent = '書き出しに失敗しました。もう一度お試しください。'; }
+    go.disabled = false;
+  };
+  syncPick(); syncFmts(); count(); cards();
+}
+// drag to move the picture inside a slot, wheel to zoom; slots() -> [{r:[x,y,w,h] in canvas px, s, src}]
+// onSwap(i, j) is called when a drag ends over another slot
+function panZoom(cv, slots, redraw, onSwap, onPick) {
+  const at = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * cv.width, (e.clientY - r.top) / r.height * cv.height]; };
+  const hit = p => slots().findIndex(q => p[0] >= q.r[0] && p[0] <= q.r[0] + q.r[2] && p[1] >= q.r[1] && p[1] <= q.r[1] + q.r[3]);
+  let d = null; cv.style.touchAction = 'none'; cv.style.cursor = 'grab';
+  cv.addEventListener('pointerdown', e => { const p = at(e), i = hit(p); if (i < 0) return; const q = slots()[i]; d = { i, p, cx: q.s.cx, cy: q.s.cy, over: i, moved: false }; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; onPick && onPick(i); });
+  cv.addEventListener('pointermove', e => {
+    if (!d) return; const p = at(e), q = slots()[d.i]; if (!q) return; const dx = p[0] - d.p[0], dy = p[1] - d.p[1]; if (Math.hypot(dx, dy) > 3) d.moved = true;
+    const o = onSwap ? hit(p) : d.i; d.over = o;
+    if (o === d.i || o < 0) { const sa = q.src.width / q.src.height, c = cropWin(sa, q.r[2] / q.r[3], q.s.z, 0.5, 0.5); q.s.cx = d.cx - dx / q.r[2] * c[2]; q.s.cy = d.cy - dy / q.r[3] * c[3]; clampCenter(q.s, sa, q.r[2] / q.r[3]); }
+    else { q.s.cx = d.cx; q.s.cy = d.cy; }
+    redraw(d.over !== d.i ? d.over : -1);
+  });
+  const end = () => { if (!d) return; const o = d.over, i = d.i; d = null; cv.style.cursor = 'grab'; if (onSwap && o >= 0 && o !== i) onSwap(i, o); else redraw(-1); };
+  cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+  cv.addEventListener('wheel', e => { const i = hit(at(e)); if (i < 0) return; e.preventDefault(); const q = slots()[i]; q.s.z = clamp((q.s.z || 1) * Math.exp(-e.deltaY * 0.0015), 1, 4); clampCenter(q.s, q.src.width / q.src.height, q.r[2] / q.r[3]); onPick && onPick(i); redraw(-1); }, { passive: false });
+}
+
+// ---- collage: 1 to 9 photos on one canvas ----
+const COL_FMTS = ['ig45', 'ig11', 'ig34', 'story', 'x169'];
+const COL_BG = [['#ffffff', 'ホワイト'], ['#f4f1ea', '生成り'], ['#e9e4dc', 'グレージュ'], ['#f3d9d6', 'ピンク'], ['#dbe8dc', 'ミント'], ['#d9e3ef', 'ブルー'], ['#1f2a44', 'ネイビー'], ['#0d0d0d', 'ブラック']];
+const COL_MARGIN = { none: [0, 0], thin: [0.015, 0.01], mid: [0.045, 0.022], wide: [0.085, 0.035] };
+const splitCounts = (n, k) => Array.from({ length: k }, (_, i) => Math.floor(n / k) + (i < n % k ? 1 : 0));
+function rowsTpl(counts, cols) { const out = [], R = counts.length; counts.forEach((c, r) => { for (let i = 0; i < c; i++) out.push(cols ? [r / R, i / c, 1 / R, 1 / c] : [i / c, r / R, 1 / c, 1 / R]); }); return out; }
+function heroTpl(n, side, k) {   // one big slot on one side, the rest in one or two lines beside it
+  const rest = n - 1, lines = rest > 3 ? 2 : 1, per = splitCounts(rest, lines), out = [];
+  if (side === 't' || side === 'b') { out.push([0, side === 't' ? 0 : 1 - k, 1, k]); const y0 = side === 't' ? k : 0, h = (1 - k) / lines; per.forEach((c, r) => { for (let i = 0; i < c; i++) out.push([i / c, y0 + r * h, 1 / c, h]); }); }
+  else { out.push([side === 'l' ? 0 : 1 - k, 0, k, 1]); const x0 = side === 'l' ? k : 0, w = (1 - k) / lines; per.forEach((c, r) => { for (let i = 0; i < c; i++) out.push([x0 + r * w, i / c, w, 1 / c]); }); }
+  return out;
+}
+// a random binary split of the photos whose slots have exactly the photos' own shapes: the layout that crops least
+function fitTree(asps, rnd) {
+  const idx = asps.map((_, i) => i); for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  const build = l => { if (l.length === 1) return { i: l[0], ar: asps[l[0]] }; const k = 1 + Math.floor(rnd() * (l.length - 1)), A = build(l.slice(0, k)), B = build(l.slice(k)), h = rnd() < 0.5; return { h, A, B, ar: h ? A.ar + B.ar : 1 / (1 / A.ar + 1 / B.ar) }; };
+  const cells = [], walk = (n, x, y, w, h) => { if (n.i != null) { cells[n.i] = [x, y, w, h]; return; } if (n.h) { const t = n.A.ar / n.ar; walk(n.A, x, y, w * t, h); walk(n.B, x + w * t, y, w * (1 - t), h); } else { const t = n.ar / n.A.ar; walk(n.A, x, y, w, h * t); walk(n.B, x, y + h * t, w, h * (1 - t)); } };
+  walk(build(idx), 0, 0, 1, 1); return cells;
+}
+function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+// every candidate layout for these photos in an IW x IH area, best first. A layout: {cells, of} (of[k] = photo in slot k)
+function collageLayouts(asps, IW, IH) {
+  const n = asps.length, cands = [];
+  const score = (cells, of) => { let c = 0; const mn = Math.min(IW, IH); cells.forEach((q, k) => { const w = q[2] * IW, h = q[3] * IH, ta = w / h, pa = asps[of[k]]; c += q[2] * q[3] * (1 - Math.min(ta / pa, pa / ta)); if (Math.min(w, h) < mn * 0.16) c += 0.25; if (ta > 4 || ta < 0.25) c += 0.3; }); const ar = cells.map(q => q[2] * q[3]); if (Math.max(...ar) / Math.min(...ar) > 7) c += 0.15; return c; };
+  const sorted = cells => { const ks = cells.map((_, k) => k).sort((a, b) => cells[a][2] * IW / (cells[a][3] * IH) - cells[b][2] * IW / (cells[b][3] * IH)), ps = asps.map((_, i) => i).sort((a, b) => asps[a] - asps[b]), of = []; ks.forEach((k, j) => { of[k] = ps[j]; }); return of; };
+  const add = (cells, of, kind) => { of = of || sorted(cells); cands.push({ cells, of, kind, cost: score(cells, of) }); };
+  if (n === 1) add([[0, 0, 1, 1]], [0], 'one');
+  else {
+    for (let r = 1; r <= Math.min(n, 4); r++) { const c = splitCounts(n, r); add(rowsTpl(c, false), null, 'rows'); add(rowsTpl(c, true), null, 'cols'); if (n % r) { add(rowsTpl(c.slice().reverse(), false), null, 'rows'); add(rowsTpl(c.slice().reverse(), true), null, 'cols'); } }
+    for (const side of ['t', 'l', 'b', 'r']) for (const k of [0.5, 0.62]) add(heroTpl(n, side, k), null, 'hero');
+    const rnd = mulberry(n * 7919 + Math.round(IW / IH * 1000));
+    for (let t = 0; t < 240; t++) { const cells = fitTree(asps, rnd); add(cells, cells.map((_, i) => i), 'fit'); }
+  }
+  cands.sort((a, b) => a.cost - b.cost);
+  const seen = new Set(), out = []; for (const c of cands) { const sig = c.cells.map(q => q.map(v => Math.round(v * 20)).join(',')).sort().join('|'); if (seen.has(sig)) continue; seen.add(sig); out.push(c); if (out.length >= 24) break; }
+  return out;
+}
+function collageRects(W, H, cells, o) {
+  const s = Math.min(W, H), [mk, gk] = COL_MARGIN[o.margin] || COL_MARGIN.mid, m = mk * s, g = gk * s, cap = o.caption ? Math.max(m, s * 0.085) : m, IW = W - 2 * m, IH = H - m - cap;
+  return { IW, IH, cap, rects: cells.map(c => { let x0 = m + c[0] * IW, y0 = m + c[1] * IH, x1 = m + (c[0] + c[2]) * IW, y1 = m + (c[1] + c[3]) * IH; if (c[0] > 1e-3) x0 += g / 2; if (c[0] + c[2] < 1 - 1e-3) x1 -= g / 2; if (c[1] > 1e-3) y0 += g / 2; if (c[1] + c[3] < 1 - 1e-3) y1 -= g / 2; return [x0, y0, x1 - x0, y1 - y0]; }) };
+}
+const isDark = hex => { const v = parseInt(hex.slice(1), 16); return ((v >> 16) * 0.3 + ((v >> 8) & 255) * 0.59 + (v & 255) * 0.11) < 120; };
+function composeCollage(x, W, H, L, slots, srcs, o, hl) {
+  x.fillStyle = o.bg; x.fillRect(0, 0, W, H);
+  const { rects, cap } = collageRects(W, H, L.cells, o), r = o.round ? Math.min(W, H) * 0.022 : 0;
+  rects.forEach((q, k) => { const s = slots[k], src = srcs[s.p]; if (src) drawSlot(x, src, s, q[0], q[1], q[2], q[3], r, o.bg); });
+  if (o.caption) { const fs = Math.round(Math.min(W, H) * 0.036); x.save(); x.fillStyle = isDark(o.bg) ? '#f2f2f2' : '#222'; x.font = '500 ' + fs + 'px "Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Playfair Display",Georgia,serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(o.caption.slice(0, 40), W / 2, H - cap / 2, W * 0.92); x.restore(); }
+  if (hl) { const lw = Math.max(2, Math.round(Math.min(W, H) * 0.006)); x.save(); x.lineWidth = lw; if (hl.sel >= 0 && rects[hl.sel]) { const q = rects[hl.sel]; x.strokeStyle = 'rgba(255,255,255,.95)'; x.setLineDash([]); x.strokeRect(q[0] + lw / 2, q[1] + lw / 2, q[2] - lw, q[3] - lw); }
+    if (hl.over >= 0 && rects[hl.over]) { const q = rects[hl.over]; x.fillStyle = 'rgba(80,140,255,.28)'; x.fillRect(q[0], q[1], q[2], q[3]); x.strokeStyle = '#5b8cff'; x.setLineDash([lw * 3, lw * 2]); x.strokeRect(q[0] + lw / 2, q[1] + lw / 2, q[2] - lw, q[3] - lw); } x.restore(); }
+  return rects;
+}
+async function openCollage(preset, fmt) {
+  const pool = storyPool(); if (preset && preset.length) pool.unshift(...preset.filter(p => pool.indexOf(p) < 0));
+  let photos = (preset && preset.length ? preset : pool).slice(0, 9); if (!preset || !preset.length) photos = photos.slice(0, Math.min(4, photos.length));
+  if (!photos.length) { toast('写真を開いてから使ってください'); return; }
+  const o = Object.assign({ fmt: 'ig45', margin: 'mid', round: false, bg: '#ffffff', caption: '' }, store.get('collage', {}));
+  if (fmt) o.fmt = fmt; if (COL_FMTS.indexOf(o.fmt) < 0) o.fmt = 'ig45'; o.caption = '';
+  const save = () => store.set('collage', { fmt: o.fmt, margin: o.margin, round: o.round, bg: o.bg });
+  let L = null, layouts = [], li = 0, slots = [], sel = -1, srcs = [], focus = [], seq = 0;
+  renderCache.clear();
+  const b = el('div', 'col'), wrap = el('div', 'col-prev'), cv = el('canvas'); cv.id = 'col-prev'; wrap.appendChild(cv);
+  const side = el('div', 'col-side'), msg = el('span', 'msg');
+  const row = (label, c) => { const r = el('div', 'frow sm'); r.append(el('span', null, label), c); side.appendChild(r); return r; };
+  const pick = el('div', 'story-pick'), pcount = el('div', 'rfm-h');
+  side.append(pcount, pick);
+  const fmts = el('div', 'col-fmts'); row('サイズ', fmts);
+  const tpls = el('div', 'col-tpls'); const tplRow = el('div', 'col-tplh'), auto = el('button', 'btn ln sm', 'おまかせ配置'), shuf = el('button', 'btn ln sm'); auto.type = shuf.type = 'button'; shuf.append(icon('dice'), el('span', null, 'シャッフル'));
+  auto.title = '写真の形に合わせて、切り取りが一番少ない配置を選びます'; tplRow.append(el('span', null, 'レイアウト'), auto, shuf); side.append(tplRow, tpls);
+  row('余白', seg([['none', 'なし'], ['thin', '細め'], ['mid', 'ふつう'], ['wide', '広め']], () => o.margin, v => { o.margin = v; save(); relayout(); }));
+  row('角', seg([[false, '四角'], [true, '角丸']], () => o.round, v => { o.round = v; save(); draw(); }));
+  const bgs = el('div', 'srow pro'); COL_BG.forEach(([c, n]) => { const s = el('button', 'sw'); s.type = 'button'; s.style.background = c; s.title = n; s.setAttribute('aria-label', '背景 ' + n); s.onclick = () => { o.bg = c; save(); syncBg(); draw(); }; bgs.appendChild(s); });
+  const cp = el('input'); cp.type = 'color'; cp.className = 'col-color'; cp.title = '好きな色'; cp.oninput = () => { o.bg = cp.value; save(); syncBg(); draw(); }; bgs.appendChild(cp); row('背景', bgs);
+  const syncBg = () => { bgs.querySelectorAll('.sw').forEach(s => s.classList.toggle('on', s.title === (COL_BG.find(q => q[0] === o.bg) || [])[1])); cp.value = o.bg; };
+  const capIn = el('input', 'tin'); capIn.placeholder = '写真の下にひとこと（なくてもOK）'; capIn.maxLength = 40; capIn.onkeydown = e => e.stopPropagation(); capIn.oninput = () => { const had = !!o.caption; o.caption = capIn.value; if (had !== !!o.caption) relayout(); else draw(); }; row('文字', capIn);
+  const zr = el('input'); zr.type = 'range'; zr.min = 100; zr.max = 400; zr.value = 100; zr.disabled = true; zr.setAttribute('aria-label', '選んだ写真の拡大');
+  const fitB = el('button', 'chip', '全体を収める'); fitB.type = 'button'; fitB.disabled = true; fitB.title = '選んだ写真を切り取らずに全体を入れます';
+  const zrow = row('拡大', el('div', 'col-z')); zrow.lastChild.append(zr, fitB);
+  side.appendChild(el('p', 'note', '写真をドラッグすると位置を調整、別の枠までドラッグすると入れ替え、マウスホイールかスライダーで拡大できます。顔が写っていれば顔を中心に合わせます。'));
+  b.append(wrap, side);
+  const ft = el('div', 'ft'), go = el('button', 'btn pri', 'コラージュを書き出す'); go.type = 'button'; go.id = 'col-go'; ft.append(msg, go);
+  openDialog('コラージュ', b, ft); dlgEl.querySelector('.box').classList.add('wide3');
+  const F = () => snsFmt(o.fmt);
+  function syncFmts() { fmts.textContent = ''; COL_FMTS.forEach(id => { const f = snsFmt(id), c = el('button', 'col-f' + (o.fmt === id ? ' on' : '')); c.type = 'button'; c.title = f.name + '  ' + f.W + '×' + f.H; c.append(ratioIcon(f.ar, 18), el('span', null, id === 'story' ? '9:16 ストーリーズ' : id === 'x169' ? '16:9 横長' : f.ar)); c.onclick = () => { o.fmt = id; save(); syncFmts(); relayout(); }; fmts.appendChild(c); }); }
+  function syncPick() {
+    pcount.textContent = '写真  ' + photos.length + ' / 9（タップで選ぶ・外す）'; pick.textContent = '';
+    pool.slice(0, 30).forEach(img => { const k = photos.indexOf(img), t = thumbButton(img, k >= 0 ? 'on' : ''); if (k >= 0) { const nb = el('span', 'col-n', String(k + 1)); t.appendChild(nb); }
+      t.onclick = () => { const j = photos.indexOf(img); if (j >= 0) { if (photos.length > 1) photos.splice(j, 1); else return; } else if (photos.length < 9) photos.push(img); else { toast('コラージュに使えるのは 9 枚までです'); return; } syncPick(); load(); }; pick.appendChild(t); });
+  }
+  function canvasSize() { const f = F(), k = 760 / Math.max(f.W, f.H); cv.width = Math.round(f.W * k); cv.height = Math.round(f.H * k); cv.style.aspectRatio = f.W + ' / ' + f.H; }
+  function resetSlot(k) { const q = collageRects(cv.width, cv.height, L.cells, o).rects[k], s = slots[k], src = srcs[s.p]; if (!src || !q) return; const [cx, cy] = autoCenter(focus[s.p], src.width / src.height, q[2] / q[3], 1); Object.assign(s, { cx, cy, z: 1, fit: false }); }
+  function useLayout(i) { li = i; L = layouts[i]; slots = L.cells.map((_, k) => ({ p: L.of[k], cx: 0.5, cy: 0.5, z: 1, fit: false })); slots.forEach((_, k) => resetSlot(k)); sel = -1; syncSel(); syncTpls(); draw(); }
+  function relayout() {
+    if (!srcs.length) return; canvasSize(); const f = F(), { IW, IH } = collageRects(f.W, f.H, [[0, 0, 1, 1]], o);
+    layouts = collageLayouts(srcs.map(s => s.width / s.height), IW, IH); useLayout(0);
+  }
+  function syncTpls() {
+    tpls.textContent = ''; const f = F(), th = 46, tw = Math.round(th * f.W / f.H);
+    layouts.slice(0, 10).forEach((Lc, i) => { const t = el('button', 'col-t' + (i === li ? ' on' : '')); t.type = 'button'; t.title = i === 0 ? 'おまかせ（切り取りが一番少ない配置）' : 'レイアウト ' + (i + 1); const c = el('canvas'); c.width = tw * 2; c.height = th * 2; c.style.width = tw + 'px'; c.style.height = th + 'px';
+      const x = c.getContext('2d'); x.fillStyle = 'rgba(255,255,255,.08)'; x.fillRect(0, 0, c.width, c.height); collageRects(c.width, c.height, Lc.cells, { margin: 'thin' }).rects.forEach(q => { x.fillStyle = 'rgba(255,255,255,.55)'; x.fillRect(q[0], q[1], q[2], q[3]); });
+      t.appendChild(c); t.onclick = () => useLayout(i); tpls.appendChild(t); });
+  }
+  function syncSel() { const s = slots[sel]; zr.disabled = fitB.disabled = !s; zr.value = s ? Math.round(s.z * 100) : 100; fitB.classList.toggle('on', !!(s && s.fit)); }
+  let hlOver = -1;
+  function draw() { if (!L) return; const x = cv.getContext('2d'); composeCollage(x, cv.width, cv.height, L, slots, srcs, o, { sel, over: hlOver }); }
+  const slotList = () => { if (!L) return []; const rs = collageRects(cv.width, cv.height, L.cells, o).rects; return rs.map((r, k) => ({ r, s: slots[k], src: srcs[slots[k].p] })); };
+  panZoom(cv, slotList, over => { hlOver = over; draw(); syncSel(); }, (i, j) => { const a = slots[i].p; slots[i].p = slots[j].p; slots[j].p = a; resetSlot(i); resetSlot(j); hlOver = -1; sel = j; syncSel(); draw(); }, i => { sel = i; syncSel(); });
+  zr.oninput = () => { const s = slots[sel]; if (!s) return; s.z = zr.value / 100; const q = slotList()[sel]; clampCenter(s, q.src.width / q.src.height, q.r[2] / q.r[3]); draw(); };
+  fitB.onclick = () => { const s = slots[sel]; if (!s) return; s.fit = !s.fit; syncSel(); draw(); };
+  auto.onclick = () => useLayout(0);
+  shuf.onclick = () => { if (layouts.length < 2) return; let j = li; while (j === li) j = Math.floor(Math.random() * Math.min(layouts.length, 14)); useLayout(j); };
+  async function load() {
+    const my = ++seq; msg.textContent = photos.length + ' 枚の写真を準備しています…'; go.disabled = true;
+    const out = []; for (const img of photos) { const c = await snsRender(img, 1100); if (my !== seq || !dlgEl) return; out.push(c); }
+    if (out.some(c => !c)) { msg.textContent = '読み込めない写真がありました。外してからもう一度お試しください。'; return; }
+    msg.textContent = '顔の位置を確認しています…'; const fo = []; for (const c of out) { fo.push(await focusOf(c)); if (my !== seq) return; }
+    srcs = out; focus = fo; relayout(); go.disabled = false;
+    const nf = fo.filter(f => f.faces).length; msg.textContent = photos.length + ' 枚' + (nf ? '  ·  ' + nf + ' 枚で顔に合わせました' : '');
+  }
+  go.onclick = async () => {
+    if (!L) return; go.disabled = true; msg.textContent = '高画質で書き出しています…';
+    try {
+      const f = F(), big = []; for (const img of photos) big.push(await renderPhotoCanvas(img, Math.min(E.maxTex || 4096, 2600)));
+      const out = document.createElement('canvas'); out.width = f.W; out.height = f.H; composeCollage(out.getContext('2d'), f.W, f.H, L, slots, big, o, null);
+      const blob = await canvasBlob(out, 'image/jpeg', 0.92); __last.collage = __last.story = { w: f.W, h: f.H, n: photos.length, size: blob.size, fmt: o.fmt };
+      msg.textContent = await deliver(blob, APP_SLUG + '-collage-' + f.id + '.jpg', b);
+    } catch (e) { console.warn(e); msg.textContent = '書き出しに失敗しました。写真を減らしてもう一度お試しください。'; }
+    go.disabled = false;
+  };
+  syncFmts(); syncBg(); syncPick(); canvasSize(); load();
+}
+const openStory = preset => openCollage(preset, 'story');
 // ---- Pro: link a folder ------------------------------------------------------------------------------------------
 // Live: a folder handle (showDirectoryPicker) kept in IndexedDB, permission asked again after a reload, Rescan, and
 // optional sidecar files next to the photos. Snapshot: a folder chosen with <input webkitdirectory> or dropped; this view
@@ -7903,15 +8179,14 @@ function openExport() {
   const save = () => store.set('export2', EXP);
   // the three destinations
   const tg = el('div', 'etargets');
-  const T = [['post', 'Post', '4:5  ·  1080 × 1350', 'r45'], ['story', 'Story', '9:16  ·  1080 × 1920', 'r916'], ['carousel', 'Carousel', 'a wide photo in 3–10 slides', 'rcar'], ['file', 'Full size', (() => { try { const [w, h] = exportOutDims(img, P, { fmt: 'jpg', size: { mode: 'full' }, layout: 'edit' }); return w + ' × ' + h; } catch (e) { return 'original pixels'; } })(), 'rfull']];
+  const T = [['post', 'Post', '4:5  ·  1080 × 1350', 'r45'], ['story', 'Story', '9:16  ·  1080 × 1920', 'r916'], ['file', 'Full size', (() => { try { const [w, h] = exportOutDims(img, P, { fmt: 'jpg', size: { mode: 'full' }, layout: 'edit' }); return w + ' × ' + h; } catch (e) { return 'original pixels'; } })(), 'rfull'],
+    ['sns', 'SNSサイズ一括', 'インスタ・ストーリーズ・Xなど複数の比率をまとめて', 'rsns'], ['collage', 'コラージュ', '複数の写真を1枚にレイアウト', 'rcol'], ['carousel', 'Carousel', 'a wide photo in 3–10 slides', 'rcar']];
   const tiles = {};
   T.forEach(([id, name, sub, cls]) => { const t = el('button', 'etg ' + cls); t.type = 'button'; t.id = 'exp-t-' + id; const fr = el('i', 'shape'); t.append(fr, el('b', null, name), el('span', 'num', sub)); tiles[id] = t;
-    t.onclick = () => { if (id === 'carousel') { openCarousel(); return; } EXP.target = id; save(); upd(); }; tg.appendChild(t); });
+    t.onclick = () => { if (id === 'carousel') { openCarousel(); return; } if (id === 'sns') { openReframe([img]); return; } if (id === 'collage') { openCollage(); return; } EXP.target = id; save(); upd(); }; tg.appendChild(t); });
   b.appendChild(tg);
-  // story with several photos, from the library
-  const multi = el('button', 'linkb'); multi.type = 'button'; multi.id = 'exp-story'; multi.textContent = 'Story with 2 to 4 photos'; multi.onclick = () => openStory();
   const dims = el('span', 'num edims'); dims.id = 'exp-dims';
-  const sumRow = el('div', 'esum'); sumRow.append(dims, el('span', 'sp'), multi); b.appendChild(sumRow);
+  const sumRow = el('div', 'esum'); sumRow.append(dims); b.appendChild(sumRow);
   // More: the file settings
   const more = el('details', 'emore'); more.id = 'exp-more'; const sm = el('summary', null, 'More settings'); more.appendChild(sm); b.appendChild(more);
   const row = (label, c) => { const r = el('div', 'frow'); r.append(el('span', null, label), c); more.appendChild(r); return r; };
@@ -7923,9 +8198,9 @@ function openExport() {
   szw.append(szSeg, szIn); const szRow = row('Size', szw);
   szIn.oninput = () => { const v = +szIn.value; if (!(v > 0)) return; if (EXP.size.mode === 'long') EXP.size.long = Math.round(clamp(v, 64, 16384)); else if (EXP.size.mode === 'mp') EXP.size.mp = clamp(v, 0.1, 200); else if (EXP.size.mode === 'bytes') EXP.size.mb = clamp(v, 0.05, 100); updDims(); save(); };
   row('Output sharpening', seg([[0, 'Off'], [1, 'Low'], [2, 'Standard'], [3, 'High']], () => EXP.sharp, v => { EXP.sharp = v; upd(); }));
-  row('Layout', seg([['edit', 'Edited'], ['pair', 'Before + after'], ['split', 'Split']], () => EXP.layout || 'edit', v => { EXP.layout = v; upd(); }));
+  const layRow = row('Layout', seg([['edit', 'Edited'], ['pair', 'Before + after'], ['split', 'Split']], () => EXP.layout || 'edit', v => { EXP.layout = v; upd(); }));
   const mk = row('Corner mark', seg([[false, 'Off'], [true, 'On']], () => EXP.mark === true, v => { EXP.mark = v; upd(); }));
-  const metaRow = row('Camera data', seg([[true, 'Keep'], [false, 'Strip']], () => EXP.exif !== false, v => { EXP.exif = v; upd(); }));
+  const metaRow = row('Camera data', seg([[true, 'Keep'], [false, 'Remove']], () => EXP.exif !== false, v => { EXP.exif = v; upd(); }));
   const cr = el('input', 'tin'); cr.id = 'exp-copy'; cr.placeholder = '© Your name'; cr.value = EXP.copyright || ''; cr.maxLength = 80; cr.onkeydown = e => e.stopPropagation(); cr.oninput = () => { EXP.copyright = cr.value; EXP.artist = cr.value.replace(/^\s*(©|\(c\))\s*\d*\s*/i, ''); save(); }; row('Copyright', cr);
   const fn = el('input', 'tin'); fn.id = 'exp-name'; fn.value = EXP.tpl; fn.maxLength = 80; fn.onkeydown = e => e.stopPropagation(); fn.oninput = () => { EXP.tpl = fn.value; save(); updName(); }; const fnr = row('File name', fn);
   const fnHelp = el('p', 'note'); fnHelp.id = 'exp-name-ex'; more.appendChild(fnHelp);
@@ -7942,7 +8217,7 @@ function openExport() {
   function upd() {
     for (const id in tiles) tiles[id].classList.toggle('on', EXP.target === id);
     const file = EXP.target === 'file'; szRow.style.display = file ? '' : 'none'; mk.style.display = file && (EXP.layout === 'pair' || EXP.layout === 'split') ? '' : 'none';
-    more.querySelectorAll('.frow').forEach(r => { if (r.firstChild && r.firstChild.textContent === 'Layout') r.style.display = file ? '' : 'none'; });
+    layRow.style.display = file ? '' : 'none';
     qrow.style.display = EXP.fmt === 'png' ? 'none' : ''; metaRow.style.display = EXP.fmt === 'jpg' ? '' : 'none';
     const m = EXP.size.mode; szIn.style.display = m === 'full' ? 'none' : ''; szIn.value = m === 'long' ? EXP.size.long : m === 'mp' ? EXP.size.mp : EXP.size.mb; szIn.step = m === 'long' ? 1 : 0.1; szIn.setAttribute('aria-label', m === 'long' ? 'Long edge in pixels' : m === 'mp' ? 'Megapixels' : 'Largest file size in MB');
     go.textContent = EXP.target === 'post' ? 'Save post' : EXP.target === 'story' ? 'Save story' : 'Save photo';
@@ -8309,6 +8584,8 @@ function commands() {
     { g: 'File', name: 'Export…', keys: 'E', run: () => openExport(), when: () => has() && !lib() },
     { g: 'File', name: 'Share recipe link…', keys: '', run: () => openShare(), when: () => has() && !lib() },
     { g: 'File', name: 'Panorama carousel…', keys: '', run: () => openCarousel(), when: () => has() && !lib() },
+    { g: 'File', name: 'SNSサイズで書き出し…', keys: '', run: () => openReframe(sel() ? [...LV.sel] : null), when: () => has() || sel() },
+    { g: 'File', name: 'コラージュ…', keys: '', run: () => openCollage(sel() ? [...LV.sel].slice(0, 9) : null), when: () => has() || sel() },
     { g: 'Edit', name: 'Undo', keys: MODK + ' Z', run: undo, when: () => has() && !lib() },
     { g: 'Edit', name: 'Redo', keys: MODK + ' Shift Z', run: redo, when: () => has() && !lib() },
     { g: 'Edit', name: 'Auto tone', keys: 'A', run: runAuto, when: () => has() && !lib() },
@@ -8366,7 +8643,7 @@ function openPalette() {
   list.id = 'pal-l'; list.setAttribute('role', 'listbox'); box.append(inp, list, el('div', 'pal-f', '↑ ↓ to move  ·  Enter to run  ·  Esc to close')); back.appendChild(box); appEl.appendChild(back);
   const all = commands(); let rows = [], at = 0; const ret = document.activeElement;
   const draw = () => {
-    const q = inp.value; rows = all.map(c => ({ c, s: fuzzy(q, c.name + (c.sub ? ' ' + c.sub : '')) + (fuzzy(q, c.g) > 0 && q.length > 2 ? 0.5 : 0) })).filter(r => r.s > 0);
+    const q = inp.value, ja = window.__ja ? window.__ja.tr : s => s; rows = all.map(c => { const t = c.name + (c.sub ? ' ' + c.sub : ''); return { c, s: Math.max(fuzzy(q, t), fuzzy(q, ja(c.name) + (c.sub ? ' ' + ja(c.sub) : ''))) + (Math.max(fuzzy(q, c.g), fuzzy(q, ja(c.g))) > 0 && q.length > 2 ? 0.5 : 0) }; }).filter(r => r.s > 0);
     if (q.trim()) rows.sort((a, b) => b.s - a.s); rows = rows.slice(0, 60); at = clamp(at, 0, Math.max(0, rows.length - 1)); list.textContent = '';
     let g = null;
     rows.forEach((r, i) => {
@@ -8501,7 +8778,7 @@ function openKeys() {
     ['Compare', [['Space', 'Before / after (tap toggles, hold peeks)'], ['\\', 'Hold to peek at the original'], ['Y', 'Before / after split'], ['J', 'Clipping warnings'], ['Z', 'Fit or 100%'], [MODK + ' 0  ' + MODK + ' 1', 'Fit, 100%'], ['H', 'Hold and drag to pan; tap: histogram or waveform']]],
     ['Tools (Pro)', [['V', 'Move and zoom'], ['R', 'Crop and straighten'], ['W', 'White balance picker'], ['K', 'Brush mask (K is Claude in Simple)'], ['M  Shift M', 'Linear, radial gradient'], ['T', 'Touch to adjust'], ['B', 'Paint light and shadow'], ['[  ]', 'Brush size'], ['X', 'Brush erase'], ['O', 'Mask overlay']]],
     ['Edit', [['A', 'Auto tone'], [MODK + ' Z', 'Undo'], [MODK + ' Shift Z', 'Redo'], [MODK + ' Shift C', 'Copy edits, by group'], [MODK + ' Shift V', 'Paste edits, by group'], ['E', 'Export']]],
-    ['Sliders', [['Tab', 'Move between sliders'], ['← →', 'Step'], ['Shift ← →', 'Five steps'], ['Alt ← →', 'Finest step'], ['Page Up  Page Down', 'Ten steps'], ['Home', 'Back to the default'], ['Enter or a digit', 'Type a value'], ['Double-click', 'Reset']]],
+    ['Sliders', [['Tab', 'Move between sliders'], ['← →', 'Step'], ['Shift ← →', 'Five steps'], ['Alt ← →', 'Finest step'], ['Page Up  Page Down', 'Ten steps'], ['Home', 'Back to the default'], ['Enter  0 – 9', 'Type a value'], ['Double-click', 'Reset']]],
     ['Rate and cull', [['C', 'Cull: one photo at a time'], ['0 – 5', 'Stars'], ['P  X  U', 'Pick, reject, clear'], ['6 – 9', 'Colour label'], ['N', 'Auto-advance'], ['← →', 'Previous, next photo']]]
   ];
   for (const [title, rows] of G) {
@@ -9210,7 +9487,8 @@ function boot() {
   if (cl && typeof cl.use === 'function') {
     try { cl.use('sample').then(s => { if (s && !S.sample) { S.sample = s; showAsk(true); } }, () => {}); } catch (e) {}
     try { cl.use('downloads').then(d => { if (d && !S.downloads) S.downloads = d; }, () => {}); } catch (e) {}
-  }
+  } else if ('download' in document.createElement('a')) S.downloads = { save: async req => {   // an ordinary browser tab: a plain download
+    const u = URL.createObjectURL(req.data), a = el('a'); a.href = u; a.download = req.filename; a.hidden = true; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); return { status: 'saved' }; } };
 }
 boot();
 window.__bootMs = performance.now();
@@ -9218,7 +9496,7 @@ window.__bootMs = performance.now();
 window.__app = {
   openInfo, developShow, threeVersions, findHorizon, healSource, readExif, autoLevel, blurBackground, exportReplay, canReplay, composePair, ruleVersions,
   S, get P() { return P; }, E, last: __last, DEF,
-  lib: () => S.lib, libReady: () => LIB.ready, openLibrary, closeLibrary, libOpen, libSetMeta, applySync, matchLook, makeZip, crc32, libVisible, LV, LIB, renderLibFoot, setLibSelecting, presetCode, importPresetCode, openCarousel, openStory, syncClaudeUI, selectByDescription, growRegion, lookTransfer, critique, applyReference, zoneStats,
+  lib: () => S.lib, libReady: () => LIB.ready, openLibrary, closeLibrary, libOpen, libSetMeta, applySync, matchLook, makeZip, crc32, libVisible, LV, LIB, renderLibFoot, setLibSelecting, presetCode, importPresetCode, openCarousel, openStory, openCollage, openReframe, collageLayouts, syncClaudeUI, selectByDescription, growRegion, lookTransfer, critique, applyReference, zoneStats,
   LOOKS, DEVELOP_KEYS, MOODS, openVibe, makeVibe, loadSavedLooks, claudeLooks, skyMaskRaw: () => skyMask(S.cur), skyMaskOf: o => skyMask(o), sourcePixels, refineRaster, skinMask, addDetected, applyEdge, refineSel, snapStroke, setOvMode, maskCover, placeRefined, rasterToGrid, selMask: () => selMask(), renderLibrary, libSave, folderSupport, addFolder, linkHandle, linkFiles, linkDropped, rescanRoot, syncRoot, FOLD, loadFolders, sidecarDialog, writeSidecar, listEntries, libOriginal, removeRoot, syncFolders, LV, openBatch, batchRules, batchValidate, batchPreview, batchApply, batchUndo, batchScope, LIBU, openCompare, openSurvey, focusSharp, sharpBadges, claudeCull, closeCmp, CVs: () => CV, openPalette, commands, fuzzy, copySettings, pasteSettings, pasteGroups, photoMenu, swapSample: async (key, b64) => { SAMPLE_JPG[key] = b64; const i = S.imgs.findIndex(x => x.key === key), img = await addSample(key); if (i >= 0) { const was = S.imgs[i]; S.imgs[i] = img; if (S.cur === was) selectImage(img); } renderStrip(); return img.name; }, resetEdits, deletePhoto, pasteMany, resetMany, edited, setLibSelecting, renderLibFoot, focusSlider, openKeys, openSet, setPlanRule, setPlanClaude, setAccept, setExport, libCanvas, hideInvite, showInvite, setMode, setSTool, glideTo: i => glideTo(i, true), stripLooks, LOOK_AMT0, subjProbe: () => { const r = subjectMask(S.cur); const { w, h } = S.cur.proxy; return { cover: r.cover, ym: r.ym, w, h }; }, wipeStart, wipeEnd, targetStart, shimmer, lightUp, developIn: lightUp, frameLayout, composeFrame, addText, dial,
   mock(spec) { S.sample = mockSample(spec || {}); showAsk(true); if (!(spec && spec.closed)) { S.claudeOpen = true; syncAskPanel(); } askNoImg = askNoTools = false; askCool = 0; askRepairs = 0; return S.sample.rec; },
   mockDownloads(spec) { const saved = []; S.downloads = { save: async req => { if (spec && spec.fail) throw { code: spec.fail, message: 'mock' }; saved.push({ filename: req.filename, size: req.data.size, type: req.data.type }); return { status: 'saved' }; } }; return saved; },
