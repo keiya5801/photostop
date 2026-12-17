@@ -1353,11 +1353,13 @@ const FS_GEOM = `
 uniform sampler2D uSrc; uniform mat3 uH; uniform float uCA; uniform vec4 uTile; uniform vec4 uLens; uniform float uOutAsp;
 uniform int uNS; uniform vec4 uSP[48],uSS[48]; uniform float uSA;
 uniform int uNW; uniform vec4 uWA[${MAXW}],uWB[${MAXW}];
+uniform sampler2D uCorr; uniform float uUseCorr;   // background correction field (see bgCorrection)
 // face reshaping, in source space so a crop, a rotation or an export tile all see the same warp.
 // Each op is a smooth bump of radius B.x: a push moves content by A.zw, a scale grows (A.z<0) or shrinks (A.z>0) it about A.xy
 vec2 warp(vec2 s){ if(uNW==0) return s; vec2 a=vec2(uSA,1.), p=s*a, d=vec2(0.);
   for(int i=0;i<${MAXW};i++){ if(i>=uNW)break; vec4 A=uWA[i],B=uWB[i]; vec2 q=p-A.xy; float r2=dot(q,q)/(B.x*B.x); if(r2>=1.)continue;
     float f=(1.-r2)*(1.-r2); if(B.y<.5) d-=A.zw*f; else d+=q*A.z*f; }
+  if(uUseCorr>.5) d-=texture(uCorr,s).xy;   // keep the background still: only people are reshaped
   return (p+d)/a; }
 vec2 suv(vec2 uv){vec3 p=uH*vec3(uv,1.);return warp(p.xy/p.z);}
 // heal spots: inside a spot the pixels come from a nearby patch, tone-matched, with a soft edge
@@ -1877,6 +1879,7 @@ function Engine(canvas, force) {
     progs.geom = prog(FS_GEOM); progs.nr = prog(FS_NR); progs.down = prog(FS_DOWN); progs.bright = prog(FS_BRIGHT);
     progs.up = prog(FS_UP); progs.dev = prog(FS_DEV); progs.fin = prog(FS_FIN); progs.view = prog(FS_VIEW, VS_VIEW); progs.copy = prog(FS_COPY); progs.rawdev = prog(FS_RAWDEV); progs.gauss = prog(FS_GAUSS); progs.skin = prog(FS_SKIN);
     E.transTex = tex2d(4, 4, gl.R8, gl.RED, gl.UNSIGNED_BYTE, gl.LINEAR); E.transFor = null;
+    E.corrTex = tex2d(1, 1, gl.RG16F, gl.RG, gl.FLOAT, gl.LINEAR); E.corrFor = null;
     // LUT: row 0 user curves, row 1 look curves
     E.lut = tex2d(LUT_N, 2, E.float ? gl.RGBA16F : gl.RGBA8, gl.RGBA, E.float ? gl.FLOAT : gl.UNSIGNED_BYTE, gl.LINEAR);
     E.maskTex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D_ARRAY, E.maskTex);
@@ -2011,7 +2014,9 @@ function Engine(canvas, force) {
     if (stage <= 0) p.hdr = !!(src && src.hdr); if (share) p.hdr = !!share.hdr;
     if (stage <= 0) {
       use(progs.geom); bind(p.L0); U.t('uSrc', 0, src.tex); U.m3('uH', u.H); U.f('uCA', u.ca); U.v4('uTile', u.tile || [0, 0, 1, 1]); U.v4('uLens', u.lens || [0, 0, 0, 0]); U.f('uOutAsp', u.fullW / u.fullH); U.i('uNS', u.ns || 0); if (u.ns) { U.a4('uSP[0]', u.SP); U.a4('uSS[0]', u.SS); } U.f('uSA', u.srcAspect);
-      U.i('uNW', u.nw || 0); if (u.nw) { U.a4('uWA[0]', u.WA); U.a4('uWB[0]', u.WB); } draw();
+      U.i('uNW', u.nw || 0); if (u.nw) { U.a4('uWA[0]', u.WA); U.a4('uWB[0]', u.WB); }
+      const co = u.nw && u.corr; if (co && E.corrFor !== co.key) E.setCorr(co.data, co.w, co.h, co.key);
+      U.t('uCorr', 1, E.corrTex); U.f('uUseCorr', co ? 1 : 0); draw();
       const nrOn = u.nr[0] > 0 || u.nr[1] > 0;
       if (nrOn) {
         if (!p.L1) p.L1 = target(w, h, 'f');
@@ -2080,6 +2085,7 @@ function Engine(canvas, force) {
     draw();
     p.mip = false;
   };
+  E.setCorr = function (data, w, h, key) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, E.corrTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG16F, w, h, 0, gl.RG, gl.FLOAT, data); E.corrFor = key; };
   E.setTrans = function (data, w, h, key) { gl.bindTexture(gl.TEXTURE_2D, E.transTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, w, h, 0, gl.RED, gl.UNSIGNED_BYTE, data); E.transFor = key; };
   E.readFinal = function (p) {
     bind(p.fin); const px = new Uint8Array(p.w * p.h * 4); gl.readPixels(0, 0, p.w, p.h, gl.RGBA, gl.UNSIGNED_BYTE, px); return px;
@@ -2843,7 +2849,75 @@ function beautyUniforms(img, e) {
     if (eyeAmt) for (const p of g.iris) scale(p, -eyeAmt * 0.28, g.eyeW * 1.15);
   }
   out.nw = n; out.WA = WA; out.WB = WB;
+  if (n) out.corr = bgCorrection(img, faces, WA, WB, n, asp);
   return out;
+}
+
+// ---- keeping the background straight while faces are reshaped --------------------------------------
+// The warp above is a sum of smooth bumps, so on its own it also drags walls, door frames and horizons
+// near the face. Here a correction field is worked out on a coarse grid and subtracted in the shader:
+// zero on people (face, hair, neck, body: a person segmentation mask), equal to the warp out in the
+// background, ramping up with the distance from the silhouette over 1.6x the largest background shift,
+// so the narrow band that absorbs the change never folds. Idea after Shih et al., "Distortion-Free
+// Wide-Angle Portraits on Camera Phones" (people and background get different warps), done analytically.
+const CORR_GW = 96;
+function bgCorrection(img, faces, WA, WB, n, asp) {
+  const pm = img.person || null;
+  const key = img.id + ':' + (pm ? 'm' : 'e') + ':' + Array.prototype.join.call(WA.subarray(0, n * 4), ',') + ':' + Array.prototype.join.call(WB.subarray(0, n * 4), ',');
+  if (img.corr && img.corr.key === key) return img.corr;
+  const gw = CORR_GW, gh = Math.max(8, Math.round(CORR_GW / asp)), N = gw * gh;
+  const cx = new Float32Array(N), cy = new Float32Array(N), dist = new Float32Array(N), tmp = new Float32Array(N);
+  let maxD = 0;
+  for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
+    const u = (i + 0.5) / gw, v = (j + 0.5) / gh, px = u * asp, py = v;
+    let dx = 0, dy = 0;
+    for (let k = 0; k < n; k++) {
+      const qx = px - WA[k * 4], qy = py - WA[k * 4 + 1], R = WB[k * 4], r2 = (qx * qx + qy * qy) / (R * R);
+      if (r2 >= 1) continue;
+      const f = (1 - r2) * (1 - r2);
+      if (WB[k * 4 + 1] < 0.5) { dx -= WA[k * 4 + 2] * f; dy -= WA[k * 4 + 3] * f; } else { dx += qx * WA[k * 4 + 2] * f; dy += qy * WA[k * 4 + 2] * f; }
+    }
+    // distance from the nearest person, in the same aspect-corrected units; faces themselves always count as person
+    let d = Infinity, inFace = false;
+    for (const g of faces) {
+      const q = [px - g.C[0], py - g.C[1]], e = Math.hypot(v2.dot(q, g.ex) / g.W, v2.dot(q, g.ey) / (g.H * 0.6));
+      if (e < 0.85) inFace = true;
+      if (!pm) d = Math.min(d, Math.max(0, e - 1.35) * g.W);
+    }
+    if (pm) d = pm.dist[Math.min(pm.h - 1, Math.floor(v * pm.h)) * pm.w + Math.min(pm.w - 1, Math.floor(u * pm.w))] * asp / pm.w;
+    if (inFace) d = 0;
+    const id = j * gw + i; cx[id] = dx; cy[id] = dy; dist[id] = d;
+    if (d > 0) maxD = Math.max(maxD, Math.hypot(dx, dy));
+  }
+  const B = Math.max(1.6 * maxD, 1.5 * asp / gw);
+  for (let k = 0; k < N; k++) { const t = smooth01(0, 1, dist[k] / B); cx[k] *= t; cy[k] *= t; }
+  boxBlur2(cx, tmp, gw, gh, 1); boxBlur2(cy, tmp, gw, gh, 1);
+  const data = new Float32Array(N * 2); for (let k = 0; k < N; k++) { data[k * 2] = cx[k]; data[k * 2 + 1] = cy[k]; }
+  return img.corr = { key, data, w: gw, h: gh };
+}
+// one separable box blur pass (radius r), in place, tmp is scratch
+function boxBlur2(a, tmp, w, h, r) {
+  const inv = 1 / (2 * r + 1);
+  for (let y = 0; y < h; y++) { const o = y * w; let acc = 0;
+    for (let x = -r; x <= r; x++) acc += a[o + clamp(x, 0, w - 1)];
+    for (let x = 0; x < w; x++) { tmp[o + x] = acc * inv; acc += a[o + Math.min(w - 1, x + r + 1)] - a[o + Math.max(0, x - r)]; } }
+  for (let x = 0; x < w; x++) { let acc = 0;
+    for (let y = -r; y <= r; y++) acc += tmp[clamp(y, 0, h - 1) * w + x];
+    for (let y = 0; y < h; y++) { a[y * w + x] = acc * inv; acc += tmp[Math.min(h - 1, y + r + 1) * w + x] - tmp[Math.max(0, y - r) * w + x]; } }
+}
+// two-pass chamfer distance (in mask pixels) from every pixel to the nearest person pixel
+function chamferDist(m, w, h) {
+  const D = new Float32Array(w * h), S2 = Math.SQRT2;
+  for (let i = 0; i < w * h; i++) D[i] = m[i] > 0.5 ? 0 : 1e6;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; let d = D[i]; if (!d) continue;
+    if (x > 0) d = Math.min(d, D[i - 1] + 1);
+    if (y > 0) { d = Math.min(d, D[i - w] + 1); if (x > 0) d = Math.min(d, D[i - w - 1] + S2); if (x < w - 1) d = Math.min(d, D[i - w + 1] + S2); }
+    D[i] = d; }
+  for (let y = h - 1; y >= 0; y--) for (let x = w - 1; x >= 0; x--) { const i = y * w + x; let d = D[i]; if (!d) continue;
+    if (x < w - 1) d = Math.min(d, D[i + 1] + 1);
+    if (y < h - 1) { d = Math.min(d, D[i + w] + 1); if (x < w - 1) d = Math.min(d, D[i + w + 1] + S2); if (x > 0) d = Math.min(d, D[i + w - 1] + S2); }
+    D[i] = d; }
+  return D;
 }
 const smooth01 = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 
@@ -3452,6 +3526,29 @@ function loadFaceModel() {
   })().catch(err => { faceLM = null; throw err; });
   return faceLM;
 }
+// person segmentation, so face reshaping can leave the background alone (see bgCorrection)
+const SEG_MODEL = 'https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_segmenter/float16/latest/selfie_segmenter.tflite';
+let personSeg = null;
+function loadPersonSeg() {
+  if (!personSeg) personSeg = (async () => {
+    const V = await import(FACE_CDN + '/vision_bundle.mjs');
+    const files = await V.FilesetResolver.forVisionTasks(FACE_CDN + '/wasm');
+    return V.ImageSegmenter.createFromOptions(files, { baseOptions: { modelAssetPath: SEG_MODEL, delegate: 'CPU' }, runningMode: 'IMAGE', outputConfidenceMasks: true, outputCategoryMask: false });
+  })().catch(err => { personSeg = null; throw err; });
+  return personSeg;
+}
+async function personMask(cv) {
+  const seg = await loadPersonSeg(); let out = null;
+  seg.segment(cv, r => {
+    const ms = r.confidenceMasks; if (!ms || !ms.length) return;
+    const m = ms[ms.length - 1], sw = m.width, sh = m.height, a = m.getAsFloat32Array();
+    const w = Math.min(sw, 256), h = Math.max(1, Math.round(sh * w / sw)), small = new Float32Array(w * h);
+    for (let y = 0; y < h; y++) { const sy = Math.min(sh - 1, Math.floor((y + 0.5) * sh / h)) * sw;
+      for (let x = 0; x < w; x++) small[y * w + x] = a[sy + Math.min(sw - 1, Math.floor((x + 0.5) * sw / w))]; }
+    out = { w, h, dist: chamferDist(small, w, h) };
+  });
+  return out;
+}
 const beautyOn = p => BEAUTY_KEYS.some(k => p[k]);
 function ensureFaces(img) {
   if (!img || !GL || !img.src || E.lost) return Promise.resolve([]);
@@ -3466,6 +3563,7 @@ function ensureFaces(img) {
     const res = lm.detect(cv);
     img.faces = (res.faceLandmarks || []).map(L => { const pts = new Float32Array(L.length * 2); L.forEach((q, i) => { pts[i * 2] = q.x; pts[i * 2 + 1] = q.y; }); return { pts, n: L.length }; });
     img.faces.forEach(F => { F.skin = faceSkinStats(F, px, w, h); });
+    if (img.faces.length) { try { img.person = await personMask(cv); } catch (err) { console.warn('person segmentation', err); img.person = null; } }
     img.faceState = 'done';
     return img.faces;
   })().catch(err => { console.warn('face detection', err); img.faceState = 'error'; throw err; })
